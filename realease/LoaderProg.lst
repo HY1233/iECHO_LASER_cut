@@ -1,0 +1,230 @@
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:40 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/LoaderProg.asm                                    PAGE    1
+
+       1              
+       2              ;********************************************************************************************************
+       3              ;                                       EXTERNAL GLOBAL VARIABLES
+       4              ;********************************************************************************************************
+       5                      .ref _GetOTPBootEntryAddr
+       6                      .ref _BootLoader_ver
+       7              
+       8              ;********************************************************************************************************
+       9              ;                                                EQUATES
+      10              ;********************************************************************************************************
+      11              
+      12        7029  WDCR             .set                       0x007029
+      13        7025  WDKEY            .set                       0x007025
+      14        0068  WDCR_WDDIS       .set                       0x0068              ; See Watchdog Control Register Field Descrip
+      15        0028  WDCR_WDEN        .set                       0x0028              ; See Watchdog Control Register Field Descrip
+      16        0020  WDCR_RESET               .set                                           0x0020
+      17        07BA  VERSIONx                 .set                                           0x3807BA
+                0038 
+      18        07BC  CHECKSUMx                .set                       0x3807BC
+                0038 
+      19              
+      20              ;***********************************************************************
+      21              ;* Function: FpgaIO_DspIOini section
+      22              ;*  ³õÊ¼ FPGA , DSP IO ×´Ì¬ , ·ÀÖ¹ Âäµ¶µÈ ·Ç³£¹æ ¶¯×÷ , È»ºóÌø×ªµ½ Òýµ¼³ÌÐò 
+      23              ;* void SoftwareReset() Èí¼þ¸´Î»
+      24              ;***********************************************************************
+      25                      .def _OTPBootLoaderChk
+      26                      .def _SoftwareReset
+      27              
+      28              
+      29 00000000               .text
+      30                      .asmfunc
+      31 00000000       _SoftwareReset: 
+      32 00000000 7622      EALLOW
+      33               
+      34 00000001 3B10      DINT                                                                                                     
+      35                                                                              ; Debugger can access registers and memory in
+      36                  ;MOVZ DP, #7029h>>6  ;Set data page for WDCR register   
+      37 00000002 8D00      MOVL    XAR0, #WDCR                                                                                 ; Dis
+         00000003 7029 
+      38 00000004 28C0      MOV     *AR0, #WDCR_WDEN    ; ¿ª¿´ÃÅ¹· , ¿ÉÄÜ Ê±¼äÒç³ö ¸´Î» 
+         00000005 0028 
+      39 00000006 8D00      MOVL    XAR0, #WDKEY
+         00000007 7025 
+      40 00000008 28C0      MOV     *AR0, #0x55         ; Çå³ý WDCNTR , WDKEY ÊÇÓÃÀ´Çå³ý WDCNTR µÄ 
+         00000009 0055 
+      41 0000000a 28C0      MOV     *AR0, #0xAA
+         0000000b 00AA 
+      42 0000000c 8D00      MOVL    XAR0, #WDCR                                                                                 ; Dis
+         0000000d 7029 
+      43 0000000e 28C0      MOV     *AR0, #WDCR_RESET   ; ¿´ÃÅ¹· Á¢¼´ ¸´Î» 
+         0000000f 0020 
+      44                                      ; OBJMODE,AMODE,INTM,EALLOW Î»ÔÚ ST1 ÖÐ , ÖÐ¶Ï·¢ÉúÊ±×Ô¶¯Çå³ý EALLOW
+      45 00000010 761A          EDIS                ; added by wuyujie , Disable EALLOW protected register access
+      46              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:40 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/LoaderProg.asm                                    PAGE    2
+
+      47 00000011 0006          LRETR  
+      48                      .endasmfunc
+      49              ;***********************************
+      50              ; void OTPBootLoaderChk()  ÉÏµçÊ± »ò ¸´Î» Ê± »á µ÷ÓÃ 
+      51              
+      52              ;**********************************************
+      53 00000012       _OTPBootLoaderChk:
+      54              
+      55              ; Initalize the stack pointer.
+      56              
+      57 00000000       __stack:    .usect ".stack",0   ; ±£Áô¿Õ¼ä ,** Reserve 0 word in .stack **
+      58 00000012 28AD-     MOV SP, #__stack ; Initalize the stack pointer
+         00000013 0000 
+      59              
+      60              ; Initalize the device for running in C28x mode.
+      61              
+      62 00000014 561F      SETC OBJMODE        ;Set OBJMODE for 28x object code
+      63 00000015 7622      EALLOW              ;Enable EALLOW protected register access
+      64 00000016 3B10          DINT;                           ; ½ûÖ¹ ÖÐ¶Ï 
+      65 00000017 B9C0      MOVZ DP, #7029h>>6  ;Set data page for WDCR register
+      66 00000018 2829      MOV @7029h, #0068h  ;Set WDDIS bit in WDCR to disable WD
+         00000019 0068 
+      67 0000001a 761A      EDIS                ;Disable EALLOW protected register access
+      68                      ; rem by wuyj 2020.4.14 È¡°æ±¾ºÅµ½ BottLoader_ver ±äÁ¿ÖÐ
+      69                      ;MOVZ   DP,   #_BootLoader_ver   ; °æ±¾ºÅ page£¬±äÁ¿µØÖ·
+      70                  ;MOVL    XAR0, #VERSIONx       ; È¡ 0x3807BA
+      71                      ;MOVL   ACC,*XAR0               ; È¡  VERSIONx µØÖ·ÖÐµÄ  °æ±¾ºÅ µ½ ACC
+      72                  ;MOVL    @_BootLoader_ver ,ACC  ; ½«  ACC(°æ±¾ºÅ) ·ÅÈë _BootLoader_ver ÖÐ
+      73              
+      74                ; ÒÔÏÂ ×¢ÊÍ²¿·Ö ²»ÐèÒª
+      75                 ; CLRC PAGE0   ; Always use stack addressing mode
+      76                 ; MOVW DP,#0   ; Initialize DP to point to the low 64 K
+      77                 ; CLRC OVM
+      78              
+      79                 ; Set PM shift of 0
+      80                 ; SPM 0
+      81              
+      82              
+      83              ; Branch to cutIO ini code ;
+      84 0000001b 7640!     LCR  _GetOTPBootEntryAddr  ; µ÷ÓÃ µØÖ·Èë¿Ú º¯Êý.  GetOTPBootEntryAddr() ; È¡ OTP Boot loader  ³ÌÐò Èë¿Ú µ
+         0000001c 0000 
+      85                  
+      86              ; Cleanup and exit.  At this point the EntryAddr
+      87              ; is located in the ACC register, Acc ÖÐÊÇ ·µ»ØµÄ µØÖ·
+      88 0000001d 56CF      BF  _ExitBoot,UNC
+         0000001e 0002 
+      89                      
+      90              
+      91              
+      92              ;-----------------------------------------------
+      93              ; _ExitBoot
+      94              ;-----------------------------------------------
+      95              ;-----------------------------------------------
+      96              ;This module cleans up after the boot loader
+      97              ;
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:40 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/LoaderProg.asm                                    PAGE    3
+
+      98              ; 1) Make sure the stack is deallocated.
+      99              ;    SP = 0x400 after exiting the boot
+     100              ;    loader
+     101              ; 2) Push 0 onto the stack so RPC will be
+     102              ;    0 after using LRETR to jump to the
+     103              ;    entry point
+     104              ; 2) Load RPC with the entry point
+     105              ; 3) Clear all XARn registers
+     106              ; 4) Clear ACC, P and XT registers
+     107              ; 5) LRETR - this will also clear the RPC
+     108              ;    register since 0 was on the stack
+     109              ;-----------------------------------------------
+     110              
+     111 0000001f       _ExitBoot:
+     112              
+     113              ;-----------------------------------------------
+     114              ;   Insure that the stack is deallocated
+     115              ;-----------------------------------------------
+     116              
+     117 0000001f 28AD-     MOV SP,#__stack
+         00000020 0000 
+     118              
+     119              ;-----------------------------------------------
+     120              ; Clear the bottom of the stack.  This will endup
+     121              ; in RPC when we are finished
+     122              ;-----------------------------------------------
+     123              
+     124 00000021 2BBD      MOV  *SP++,#0
+     125 00000022 2BBD      MOV  *SP++,#0
+     126              
+     127              ;-----------------------------------------------
+     128              ; Load RPC with the entry point as determined
+     129              ; by the boot mode.  This address will be returned
+     130              ; in the ACC register.
+     131              ;-----------------------------------------------
+     132              
+     133 00000023 1EBD      PUSH ACC
+     134 00000024 0007      POP  RPC
+     135              
+     136              ;-----------------------------------------------
+     137              ; Put registers back in their reset state.
+     138              ;
+     139              ; Clear all the XARn, ACC, XT, and P and DP
+     140              ; registers
+     141              ;
+     142              ; NOTE: Leave the device in C28x operating mode
+     143              ;       (OBJMODE = 1, AMODE = 0)
+     144              ;-----------------------------------------------
+     145 00000025 5633      ZAPA
+     146 00000026 1EAC      MOVL  XT,ACC
+     147 00000027 58A9      MOVZ  AR0,AL
+     148 00000028 59A9      MOVZ  AR1,AL
+     149 00000029 5AA9      MOVZ  AR2,AL
+     150 0000002a 5BA9      MOVZ  AR3,AL
+     151 0000002b 5CA9      MOVZ  AR4,AL
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:40 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/LoaderProg.asm                                    PAGE    4
+
+     152 0000002c 5DA9      MOVZ  AR5,AL
+     153 0000002d 88A9      MOVZ  AR6,AL
+     154 0000002e 80A9      MOVZ  AR7,AL
+     155 0000002f 761F      MOVW  DP, #0
+         00000030 0000 
+     156              
+     157              ;------------------------------------------------
+     158              ;   Restore ST0 and ST1.  Note OBJMODE is
+     159              ;   the only bit not restored to its reset state.
+     160              ;   OBJMODE is left set for C28x object operating
+     161              ;   mode.
+     162              ;
+     163              ;  ST0 = 0x0000     ST1 = 0x0A0B
+     164              ;  15:10 OVC = 0    15:13      ARP = 0
+     165              ;   9: 7  PM = 0       12       XF = 0
+     166              ;      6   V = 0       11  M0M1MAP = 1
+     167              ;      5   N = 0       10  reserved
+     168              ;      4   Z = 0        9  OBJMODE = 1
+     169              ;      3   C = 0        8    AMODE = 0
+     170              ;      2  TC = 0        7 IDLESTAT = 0
+     171              ;      1 OVM = 0        6   EALLOW = 0
+     172              ;      0 SXM = 0        5     LOOP = 0
+     173              ;                       4      SPA = 0
+     174              ;                       3     VMAP = 1
+     175              ;                       2    PAGE0 = 0
+     176              ;                       1     DBGM = 1
+     177              ;                       0     INTM = 1
+     178              ;-----------------------------------------------
+     179              
+     180 00000031 2BBD      MOV  *SP++,#0
+     181 00000032 28BD      MOV  *SP++,#0x0A0B
+         00000033 0A0B 
+     182 00000034 7600      POP  ST1
+     183 00000035 7613      POP  ST0
+     184              
+     185              ;------------------------------------------------
+     186              ;   Jump to the EntryAddr as defined by the
+     187              ;   boot mode selected and continue execution
+     188              ;-----------------------------------------------
+     189              
+     190 00000036 0006      LRETR
+     191              
+     192                      .end
+
+No Assembly Errors, No Assembly Warnings

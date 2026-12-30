@@ -1,0 +1,1320 @@
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    1
+
+       1              ;***************************************************************
+       2              ;* TMS320C2000 C/C++ Codegen                   PC v15.12.1.LTS *
+       3              ;* Date/Time created: Fri Sep 05 08:52:10 2025                 *
+       4              ;***************************************************************
+       5                      .compiler_opts --abi=coffabi --diag_wrap=off --float_support=fpu32 --hll_source=on --mem_model:code=f
+       6        0002  FP      .set    XAR2
+       7              
+       8              $C$DW$CU        .dwtag  DW_TAG_compile_unit
+       9                      .dwattr $C$DW$CU, DW_AT_name("F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c")
+      10                      .dwattr $C$DW$CU, DW_AT_producer("TI TMS320C2000 C/C++ Codegen PC v15.12.1.LTS Copyright (c) 1996-201
+      11                      .dwattr $C$DW$CU, DW_AT_TI_version(0x01)
+      12                      .dwattr $C$DW$CU, DW_AT_comp_dir("F:\iECHO_LASER_cut\iMotionCode\realease")
+      13              $C$DW$1 .dwtag  DW_TAG_variable
+      14                      .dwattr $C$DW$1, DW_AT_name("PieCtrlRegs")
+      15                      .dwattr $C$DW$1, DW_AT_TI_symbol_name("_PieCtrlRegs")
+      16                      .dwattr $C$DW$1, DW_AT_type(*$C$DW$T$33)
+      17                      .dwattr $C$DW$1, DW_AT_declaration
+      18                      .dwattr $C$DW$1, DW_AT_external
+      19              
+      20              ;       C:\ti\ccsv6\tools\compiler\ti-cgt-c2000_15.12.1.LTS\bin\opt2000.exe F:/iECHO_LASER_cut/realease/DSP28
+      21              ;       C:\ti\ccsv6\tools\compiler\ti-cgt-c2000_15.12.1.LTS\bin\ac2000.exe -@C:\\Users\\mcuma\\AppData\\Local
+      22 00000000               .sect   ".text"
+      23                      .clink
+      24                      .global _InitPieCtrl
+      25              
+      26              $C$DW$2 .dwtag  DW_TAG_subprogram
+      27                      .dwattr $C$DW$2, DW_AT_name("InitPieCtrl")
+      28                      .dwattr $C$DW$2, DW_AT_low_pc(_InitPieCtrl)
+      29                      .dwattr $C$DW$2, DW_AT_high_pc(0x00)
+      30                      .dwattr $C$DW$2, DW_AT_TI_symbol_name("_InitPieCtrl")
+      31                      .dwattr $C$DW$2, DW_AT_external
+      32                      .dwattr $C$DW$2, DW_AT_TI_begin_file("F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c")
+      33                      .dwattr $C$DW$2, DW_AT_TI_begin_line(0x16)
+      34                      .dwattr $C$DW$2, DW_AT_TI_begin_column(0x06)
+      35                      .dwattr $C$DW$2, DW_AT_TI_max_frame_size(-2)
+      36                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 23,column 1,is_stmt,
+      37              
+      38                      .dwfde $C$DW$CIE, _InitPieCtrl
+      39              ;----------------------------------------------------------------------
+      40              ;  22 | void InitPieCtrl(void)                                                 
+      41              ;  24 | // Disable Interrupts at the CPU level:                                
+      42              ;  27 | // Disable the PIE                                                     
+      43              ;----------------------------------------------------------------------
+      44              
+      45              ;***************************************************************
+      46              ;* FNAME: _InitPieCtrl                  FR SIZE:   0           *
+      47              ;*                                                             *
+      48              ;* FUNCTION ENVIRONMENT                                        *
+      49              ;*                                                             *
+      50              ;* FUNCTION PROPERTIES                                         *
+      51              ;*                            0 Parameter,  0 Auto,  0 SOE     *
+      52              ;***************************************************************
+      53              
+      54 00000000       _InitPieCtrl:
+      55                      .dwcfi  cfa_offset, -2
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    2
+
+      56                      .dwcfi  save_reg_to_mem, 26, 0
+      57                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 28,column 5,is_stmt,
+      58              ;----------------------------------------------------------------------
+      59              ;  28 | PieCtrlRegs.PIECTRL.bit.ENPIE = 0;                                     
+      60              ;  30 |     // Clear all PIEIER registers:                                     
+      61              ;----------------------------------------------------------------------
+      62 00000000 761F!         MOVW      DP,#_PieCtrlRegs      ; [CPU_U] 
+         00000001 0000 
+      63 00000002 1800!         AND       @_PieCtrlRegs,#0xfffe ; [CPU_] |28| 
+         00000003 FFFE 
+      64                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 31,column 2,is_stmt,
+      65              ;----------------------------------------------------------------------
+      66              ;  31 | PieCtrlRegs.PIEIER1.all = 0;                                           
+      67              ;----------------------------------------------------------------------
+      68 00000004 2B02!         MOV       @_PieCtrlRegs+2,#0    ; [CPU_] |31| 
+      69                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 32,column 2,is_stmt,
+      70              ;----------------------------------------------------------------------
+      71              ;  32 | PieCtrlRegs.PIEIER2.all = 0;                                           
+      72              ;----------------------------------------------------------------------
+      73 00000005 2B04!         MOV       @_PieCtrlRegs+4,#0    ; [CPU_] |32| 
+      74                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 33,column 2,is_stmt,
+      75              ;----------------------------------------------------------------------
+      76              ;  33 | PieCtrlRegs.PIEIER3.all = 0;                                           
+      77              ;----------------------------------------------------------------------
+      78 00000006 2B06!         MOV       @_PieCtrlRegs+6,#0    ; [CPU_] |33| 
+      79                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 34,column 2,is_stmt,
+      80              ;----------------------------------------------------------------------
+      81              ;  34 | PieCtrlRegs.PIEIER4.all = 0;                                           
+      82              ;----------------------------------------------------------------------
+      83 00000007 2B08!         MOV       @_PieCtrlRegs+8,#0    ; [CPU_] |34| 
+      84                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 35,column 2,is_stmt,
+      85              ;----------------------------------------------------------------------
+      86              ;  35 | PieCtrlRegs.PIEIER5.all = 0;                                           
+      87              ;----------------------------------------------------------------------
+      88 00000008 2B0A!         MOV       @_PieCtrlRegs+10,#0   ; [CPU_] |35| 
+      89                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 36,column 2,is_stmt,
+      90              ;----------------------------------------------------------------------
+      91              ;  36 | PieCtrlRegs.PIEIER6.all = 0;                                           
+      92              ;----------------------------------------------------------------------
+      93 00000009 2B0C!         MOV       @_PieCtrlRegs+12,#0   ; [CPU_] |36| 
+      94                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 37,column 2,is_stmt,
+      95              ;----------------------------------------------------------------------
+      96              ;  37 | PieCtrlRegs.PIEIER7.all = 0;                                           
+      97              ;----------------------------------------------------------------------
+      98 0000000a 2B0E!         MOV       @_PieCtrlRegs+14,#0   ; [CPU_] |37| 
+      99                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 38,column 2,is_stmt,
+     100              ;----------------------------------------------------------------------
+     101              ;  38 | PieCtrlRegs.PIEIER8.all = 0;                                           
+     102              ;----------------------------------------------------------------------
+     103 0000000b 2B10!         MOV       @_PieCtrlRegs+16,#0   ; [CPU_] |38| 
+     104                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 39,column 2,is_stmt,
+     105              ;----------------------------------------------------------------------
+     106              ;  39 | PieCtrlRegs.PIEIER9.all = 0;                                           
+     107              ;----------------------------------------------------------------------
+     108 0000000c 2B12!         MOV       @_PieCtrlRegs+18,#0   ; [CPU_] |39| 
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    3
+
+     109                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 40,column 2,is_stmt,
+     110              ;----------------------------------------------------------------------
+     111              ;  40 | PieCtrlRegs.PIEIER10.all = 0;                                          
+     112              ;----------------------------------------------------------------------
+     113 0000000d 2B14!         MOV       @_PieCtrlRegs+20,#0   ; [CPU_] |40| 
+     114                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 41,column 2,is_stmt,
+     115              ;----------------------------------------------------------------------
+     116              ;  41 | PieCtrlRegs.PIEIER11.all = 0;                                          
+     117              ;----------------------------------------------------------------------
+     118 0000000e 2B16!         MOV       @_PieCtrlRegs+22,#0   ; [CPU_] |41| 
+     119                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 42,column 2,is_stmt,
+     120              ;----------------------------------------------------------------------
+     121              ;  42 | PieCtrlRegs.PIEIER12.all = 0;                                          
+     122              ;  44 | // Clear all PIEIFR registers:                                         
+     123              ;----------------------------------------------------------------------
+     124 0000000f 2B18!         MOV       @_PieCtrlRegs+24,#0   ; [CPU_] |42| 
+     125                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 45,column 2,is_stmt,
+     126              ;----------------------------------------------------------------------
+     127              ;  45 | PieCtrlRegs.PIEIFR1.all = 0;                                           
+     128              ;----------------------------------------------------------------------
+     129 00000010 2B03!         MOV       @_PieCtrlRegs+3,#0    ; [CPU_] |45| 
+     130                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 46,column 2,is_stmt,
+     131              ;----------------------------------------------------------------------
+     132              ;  46 | PieCtrlRegs.PIEIFR2.all = 0;                                           
+     133              ;----------------------------------------------------------------------
+     134 00000011 2B05!         MOV       @_PieCtrlRegs+5,#0    ; [CPU_] |46| 
+     135                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 47,column 2,is_stmt,
+     136              ;----------------------------------------------------------------------
+     137              ;  47 | PieCtrlRegs.PIEIFR3.all = 0;                                           
+     138              ;----------------------------------------------------------------------
+     139 00000012 2B07!         MOV       @_PieCtrlRegs+7,#0    ; [CPU_] |47| 
+     140                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 48,column 2,is_stmt,
+     141              ;----------------------------------------------------------------------
+     142              ;  48 | PieCtrlRegs.PIEIFR4.all = 0;                                           
+     143              ;----------------------------------------------------------------------
+     144 00000013 2B09!         MOV       @_PieCtrlRegs+9,#0    ; [CPU_] |48| 
+     145                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 49,column 2,is_stmt,
+     146              ;----------------------------------------------------------------------
+     147              ;  49 | PieCtrlRegs.PIEIFR5.all = 0;                                           
+     148              ;----------------------------------------------------------------------
+     149 00000014 2B0B!         MOV       @_PieCtrlRegs+11,#0   ; [CPU_] |49| 
+     150                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 50,column 2,is_stmt,
+     151              ;----------------------------------------------------------------------
+     152              ;  50 | PieCtrlRegs.PIEIFR6.all = 0;                                           
+     153              ;----------------------------------------------------------------------
+     154 00000015 2B0D!         MOV       @_PieCtrlRegs+13,#0   ; [CPU_] |50| 
+     155                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 51,column 2,is_stmt,
+     156              ;----------------------------------------------------------------------
+     157              ;  51 | PieCtrlRegs.PIEIFR7.all = 0;                                           
+     158              ;----------------------------------------------------------------------
+     159 00000016 2B0F!         MOV       @_PieCtrlRegs+15,#0   ; [CPU_] |51| 
+     160                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 52,column 2,is_stmt,
+     161              ;----------------------------------------------------------------------
+     162              ;  52 | PieCtrlRegs.PIEIFR8.all = 0;                                           
+     163              ;----------------------------------------------------------------------
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    4
+
+     164 00000017 2B11!         MOV       @_PieCtrlRegs+17,#0   ; [CPU_] |52| 
+     165                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 53,column 2,is_stmt,
+     166              ;----------------------------------------------------------------------
+     167              ;  53 | PieCtrlRegs.PIEIFR9.all = 0;                                           
+     168              ;----------------------------------------------------------------------
+     169 00000018 2B13!         MOV       @_PieCtrlRegs+19,#0   ; [CPU_] |53| 
+     170                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 54,column 2,is_stmt,
+     171              ;----------------------------------------------------------------------
+     172              ;  54 | PieCtrlRegs.PIEIFR10.all = 0;                                          
+     173              ;----------------------------------------------------------------------
+     174 00000019 2B15!         MOV       @_PieCtrlRegs+21,#0   ; [CPU_] |54| 
+     175                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 55,column 2,is_stmt,
+     176              ;----------------------------------------------------------------------
+     177              ;  55 | PieCtrlRegs.PIEIFR11.all = 0;                                          
+     178              ;----------------------------------------------------------------------
+     179 0000001a 2B17!         MOV       @_PieCtrlRegs+23,#0   ; [CPU_] |55| 
+     180                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 56,column 2,is_stmt,
+     181              ;----------------------------------------------------------------------
+     182              ;  56 | PieCtrlRegs.PIEIFR12.all = 0;                                          
+     183              ;----------------------------------------------------------------------
+     184 0000001b 2B19!         MOV       @_PieCtrlRegs+25,#0   ; [CPU_] |56| 
+     185                      .dwpsn  file "F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c",line 59,column 1,is_stmt,
+     186              $C$DW$3 .dwtag  DW_TAG_TI_branch
+     187                      .dwattr $C$DW$3, DW_AT_low_pc(0x00)
+     188                      .dwattr $C$DW$3, DW_AT_TI_return
+     189              
+     190 0000001c 0006          LRETR     ; [CPU_] 
+     191                      ; return occurs ; [] 
+     192                      .dwattr $C$DW$2, DW_AT_TI_end_file("F:/iECHO_LASER_cut/DSP2833x_common/source/DSP2833x_PieCtrl.c")
+     193                      .dwattr $C$DW$2, DW_AT_TI_end_line(0x3b)
+     194                      .dwattr $C$DW$2, DW_AT_TI_end_column(0x01)
+     195                      .dwendentry
+     196                      .dwendtag $C$DW$2
+     197              
+     198              ;**************************************************************
+     199              ;* UNDEFINED EXTERNAL REFERENCES                              *
+     200              ;**************************************************************
+     201                      .global _PieCtrlRegs
+     202              
+     203              ;***************************************************************
+     204              ;* TYPE INFORMATION                                            *
+     205              ;***************************************************************
+     206              
+     207              $C$DW$T$20      .dwtag  DW_TAG_structure_type
+     208                      .dwattr $C$DW$T$20, DW_AT_name("PIEACK_BITS")
+     209                      .dwattr $C$DW$T$20, DW_AT_byte_size(0x01)
+     210              $C$DW$4 .dwtag  DW_TAG_member
+     211                      .dwattr $C$DW$4, DW_AT_type(*$C$DW$T$19)
+     212                      .dwattr $C$DW$4, DW_AT_name("ACK1")
+     213                      .dwattr $C$DW$4, DW_AT_TI_symbol_name("_ACK1")
+     214                      .dwattr $C$DW$4, DW_AT_bit_offset(0x0f)
+     215                      .dwattr $C$DW$4, DW_AT_bit_size(0x01)
+     216                      .dwattr $C$DW$4, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     217                      .dwattr $C$DW$4, DW_AT_accessibility(DW_ACCESS_public)
+     218              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    5
+
+     219              $C$DW$5 .dwtag  DW_TAG_member
+     220                      .dwattr $C$DW$5, DW_AT_type(*$C$DW$T$19)
+     221                      .dwattr $C$DW$5, DW_AT_name("ACK2")
+     222                      .dwattr $C$DW$5, DW_AT_TI_symbol_name("_ACK2")
+     223                      .dwattr $C$DW$5, DW_AT_bit_offset(0x0e)
+     224                      .dwattr $C$DW$5, DW_AT_bit_size(0x01)
+     225                      .dwattr $C$DW$5, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     226                      .dwattr $C$DW$5, DW_AT_accessibility(DW_ACCESS_public)
+     227              
+     228              $C$DW$6 .dwtag  DW_TAG_member
+     229                      .dwattr $C$DW$6, DW_AT_type(*$C$DW$T$19)
+     230                      .dwattr $C$DW$6, DW_AT_name("ACK3")
+     231                      .dwattr $C$DW$6, DW_AT_TI_symbol_name("_ACK3")
+     232                      .dwattr $C$DW$6, DW_AT_bit_offset(0x0d)
+     233                      .dwattr $C$DW$6, DW_AT_bit_size(0x01)
+     234                      .dwattr $C$DW$6, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     235                      .dwattr $C$DW$6, DW_AT_accessibility(DW_ACCESS_public)
+     236              
+     237              $C$DW$7 .dwtag  DW_TAG_member
+     238                      .dwattr $C$DW$7, DW_AT_type(*$C$DW$T$19)
+     239                      .dwattr $C$DW$7, DW_AT_name("ACK4")
+     240                      .dwattr $C$DW$7, DW_AT_TI_symbol_name("_ACK4")
+     241                      .dwattr $C$DW$7, DW_AT_bit_offset(0x0c)
+     242                      .dwattr $C$DW$7, DW_AT_bit_size(0x01)
+     243                      .dwattr $C$DW$7, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     244                      .dwattr $C$DW$7, DW_AT_accessibility(DW_ACCESS_public)
+     245              
+     246              $C$DW$8 .dwtag  DW_TAG_member
+     247                      .dwattr $C$DW$8, DW_AT_type(*$C$DW$T$19)
+     248                      .dwattr $C$DW$8, DW_AT_name("ACK5")
+     249                      .dwattr $C$DW$8, DW_AT_TI_symbol_name("_ACK5")
+     250                      .dwattr $C$DW$8, DW_AT_bit_offset(0x0b)
+     251                      .dwattr $C$DW$8, DW_AT_bit_size(0x01)
+     252                      .dwattr $C$DW$8, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     253                      .dwattr $C$DW$8, DW_AT_accessibility(DW_ACCESS_public)
+     254              
+     255              $C$DW$9 .dwtag  DW_TAG_member
+     256                      .dwattr $C$DW$9, DW_AT_type(*$C$DW$T$19)
+     257                      .dwattr $C$DW$9, DW_AT_name("ACK6")
+     258                      .dwattr $C$DW$9, DW_AT_TI_symbol_name("_ACK6")
+     259                      .dwattr $C$DW$9, DW_AT_bit_offset(0x0a)
+     260                      .dwattr $C$DW$9, DW_AT_bit_size(0x01)
+     261                      .dwattr $C$DW$9, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     262                      .dwattr $C$DW$9, DW_AT_accessibility(DW_ACCESS_public)
+     263              
+     264              $C$DW$10        .dwtag  DW_TAG_member
+     265                      .dwattr $C$DW$10, DW_AT_type(*$C$DW$T$19)
+     266                      .dwattr $C$DW$10, DW_AT_name("ACK7")
+     267                      .dwattr $C$DW$10, DW_AT_TI_symbol_name("_ACK7")
+     268                      .dwattr $C$DW$10, DW_AT_bit_offset(0x09)
+     269                      .dwattr $C$DW$10, DW_AT_bit_size(0x01)
+     270                      .dwattr $C$DW$10, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     271                      .dwattr $C$DW$10, DW_AT_accessibility(DW_ACCESS_public)
+     272              
+     273              $C$DW$11        .dwtag  DW_TAG_member
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    6
+
+     274                      .dwattr $C$DW$11, DW_AT_type(*$C$DW$T$19)
+     275                      .dwattr $C$DW$11, DW_AT_name("ACK8")
+     276                      .dwattr $C$DW$11, DW_AT_TI_symbol_name("_ACK8")
+     277                      .dwattr $C$DW$11, DW_AT_bit_offset(0x08)
+     278                      .dwattr $C$DW$11, DW_AT_bit_size(0x01)
+     279                      .dwattr $C$DW$11, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     280                      .dwattr $C$DW$11, DW_AT_accessibility(DW_ACCESS_public)
+     281              
+     282              $C$DW$12        .dwtag  DW_TAG_member
+     283                      .dwattr $C$DW$12, DW_AT_type(*$C$DW$T$19)
+     284                      .dwattr $C$DW$12, DW_AT_name("ACK9")
+     285                      .dwattr $C$DW$12, DW_AT_TI_symbol_name("_ACK9")
+     286                      .dwattr $C$DW$12, DW_AT_bit_offset(0x07)
+     287                      .dwattr $C$DW$12, DW_AT_bit_size(0x01)
+     288                      .dwattr $C$DW$12, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     289                      .dwattr $C$DW$12, DW_AT_accessibility(DW_ACCESS_public)
+     290              
+     291              $C$DW$13        .dwtag  DW_TAG_member
+     292                      .dwattr $C$DW$13, DW_AT_type(*$C$DW$T$19)
+     293                      .dwattr $C$DW$13, DW_AT_name("ACK10")
+     294                      .dwattr $C$DW$13, DW_AT_TI_symbol_name("_ACK10")
+     295                      .dwattr $C$DW$13, DW_AT_bit_offset(0x06)
+     296                      .dwattr $C$DW$13, DW_AT_bit_size(0x01)
+     297                      .dwattr $C$DW$13, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     298                      .dwattr $C$DW$13, DW_AT_accessibility(DW_ACCESS_public)
+     299              
+     300              $C$DW$14        .dwtag  DW_TAG_member
+     301                      .dwattr $C$DW$14, DW_AT_type(*$C$DW$T$19)
+     302                      .dwattr $C$DW$14, DW_AT_name("ACK11")
+     303                      .dwattr $C$DW$14, DW_AT_TI_symbol_name("_ACK11")
+     304                      .dwattr $C$DW$14, DW_AT_bit_offset(0x05)
+     305                      .dwattr $C$DW$14, DW_AT_bit_size(0x01)
+     306                      .dwattr $C$DW$14, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     307                      .dwattr $C$DW$14, DW_AT_accessibility(DW_ACCESS_public)
+     308              
+     309              $C$DW$15        .dwtag  DW_TAG_member
+     310                      .dwattr $C$DW$15, DW_AT_type(*$C$DW$T$19)
+     311                      .dwattr $C$DW$15, DW_AT_name("ACK12")
+     312                      .dwattr $C$DW$15, DW_AT_TI_symbol_name("_ACK12")
+     313                      .dwattr $C$DW$15, DW_AT_bit_offset(0x04)
+     314                      .dwattr $C$DW$15, DW_AT_bit_size(0x01)
+     315                      .dwattr $C$DW$15, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     316                      .dwattr $C$DW$15, DW_AT_accessibility(DW_ACCESS_public)
+     317              
+     318              $C$DW$16        .dwtag  DW_TAG_member
+     319                      .dwattr $C$DW$16, DW_AT_type(*$C$DW$T$19)
+     320                      .dwattr $C$DW$16, DW_AT_name("rsvd")
+     321                      .dwattr $C$DW$16, DW_AT_TI_symbol_name("_rsvd")
+     322                      .dwattr $C$DW$16, DW_AT_bit_offset(0x00)
+     323                      .dwattr $C$DW$16, DW_AT_bit_size(0x04)
+     324                      .dwattr $C$DW$16, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     325                      .dwattr $C$DW$16, DW_AT_accessibility(DW_ACCESS_public)
+     326              
+     327                      .dwendtag $C$DW$T$20
+     328              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    7
+
+     329              
+     330              $C$DW$T$21      .dwtag  DW_TAG_union_type
+     331                      .dwattr $C$DW$T$21, DW_AT_name("PIEACK_REG")
+     332                      .dwattr $C$DW$T$21, DW_AT_byte_size(0x01)
+     333              $C$DW$17        .dwtag  DW_TAG_member
+     334                      .dwattr $C$DW$17, DW_AT_type(*$C$DW$T$19)
+     335                      .dwattr $C$DW$17, DW_AT_name("all")
+     336                      .dwattr $C$DW$17, DW_AT_TI_symbol_name("_all")
+     337                      .dwattr $C$DW$17, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     338                      .dwattr $C$DW$17, DW_AT_accessibility(DW_ACCESS_public)
+     339              
+     340              $C$DW$18        .dwtag  DW_TAG_member
+     341                      .dwattr $C$DW$18, DW_AT_type(*$C$DW$T$20)
+     342                      .dwattr $C$DW$18, DW_AT_name("bit")
+     343                      .dwattr $C$DW$18, DW_AT_TI_symbol_name("_bit")
+     344                      .dwattr $C$DW$18, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     345                      .dwattr $C$DW$18, DW_AT_accessibility(DW_ACCESS_public)
+     346              
+     347                      .dwendtag $C$DW$T$21
+     348              
+     349              
+     350              $C$DW$T$22      .dwtag  DW_TAG_structure_type
+     351                      .dwattr $C$DW$T$22, DW_AT_name("PIECTRL_BITS")
+     352                      .dwattr $C$DW$T$22, DW_AT_byte_size(0x01)
+     353              $C$DW$19        .dwtag  DW_TAG_member
+     354                      .dwattr $C$DW$19, DW_AT_type(*$C$DW$T$19)
+     355                      .dwattr $C$DW$19, DW_AT_name("ENPIE")
+     356                      .dwattr $C$DW$19, DW_AT_TI_symbol_name("_ENPIE")
+     357                      .dwattr $C$DW$19, DW_AT_bit_offset(0x0f)
+     358                      .dwattr $C$DW$19, DW_AT_bit_size(0x01)
+     359                      .dwattr $C$DW$19, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     360                      .dwattr $C$DW$19, DW_AT_accessibility(DW_ACCESS_public)
+     361              
+     362              $C$DW$20        .dwtag  DW_TAG_member
+     363                      .dwattr $C$DW$20, DW_AT_type(*$C$DW$T$19)
+     364                      .dwattr $C$DW$20, DW_AT_name("PIEVECT")
+     365                      .dwattr $C$DW$20, DW_AT_TI_symbol_name("_PIEVECT")
+     366                      .dwattr $C$DW$20, DW_AT_bit_offset(0x00)
+     367                      .dwattr $C$DW$20, DW_AT_bit_size(0x0f)
+     368                      .dwattr $C$DW$20, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     369                      .dwattr $C$DW$20, DW_AT_accessibility(DW_ACCESS_public)
+     370              
+     371                      .dwendtag $C$DW$T$22
+     372              
+     373              
+     374              $C$DW$T$23      .dwtag  DW_TAG_union_type
+     375                      .dwattr $C$DW$T$23, DW_AT_name("PIECTRL_REG")
+     376                      .dwattr $C$DW$T$23, DW_AT_byte_size(0x01)
+     377              $C$DW$21        .dwtag  DW_TAG_member
+     378                      .dwattr $C$DW$21, DW_AT_type(*$C$DW$T$19)
+     379                      .dwattr $C$DW$21, DW_AT_name("all")
+     380                      .dwattr $C$DW$21, DW_AT_TI_symbol_name("_all")
+     381                      .dwattr $C$DW$21, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     382                      .dwattr $C$DW$21, DW_AT_accessibility(DW_ACCESS_public)
+     383              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    8
+
+     384              $C$DW$22        .dwtag  DW_TAG_member
+     385                      .dwattr $C$DW$22, DW_AT_type(*$C$DW$T$22)
+     386                      .dwattr $C$DW$22, DW_AT_name("bit")
+     387                      .dwattr $C$DW$22, DW_AT_TI_symbol_name("_bit")
+     388                      .dwattr $C$DW$22, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     389                      .dwattr $C$DW$22, DW_AT_accessibility(DW_ACCESS_public)
+     390              
+     391                      .dwendtag $C$DW$T$23
+     392              
+     393              
+     394              $C$DW$T$24      .dwtag  DW_TAG_structure_type
+     395                      .dwattr $C$DW$T$24, DW_AT_name("PIEIER_BITS")
+     396                      .dwattr $C$DW$T$24, DW_AT_byte_size(0x01)
+     397              $C$DW$23        .dwtag  DW_TAG_member
+     398                      .dwattr $C$DW$23, DW_AT_type(*$C$DW$T$19)
+     399                      .dwattr $C$DW$23, DW_AT_name("INTx1")
+     400                      .dwattr $C$DW$23, DW_AT_TI_symbol_name("_INTx1")
+     401                      .dwattr $C$DW$23, DW_AT_bit_offset(0x0f)
+     402                      .dwattr $C$DW$23, DW_AT_bit_size(0x01)
+     403                      .dwattr $C$DW$23, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     404                      .dwattr $C$DW$23, DW_AT_accessibility(DW_ACCESS_public)
+     405              
+     406              $C$DW$24        .dwtag  DW_TAG_member
+     407                      .dwattr $C$DW$24, DW_AT_type(*$C$DW$T$19)
+     408                      .dwattr $C$DW$24, DW_AT_name("INTx2")
+     409                      .dwattr $C$DW$24, DW_AT_TI_symbol_name("_INTx2")
+     410                      .dwattr $C$DW$24, DW_AT_bit_offset(0x0e)
+     411                      .dwattr $C$DW$24, DW_AT_bit_size(0x01)
+     412                      .dwattr $C$DW$24, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     413                      .dwattr $C$DW$24, DW_AT_accessibility(DW_ACCESS_public)
+     414              
+     415              $C$DW$25        .dwtag  DW_TAG_member
+     416                      .dwattr $C$DW$25, DW_AT_type(*$C$DW$T$19)
+     417                      .dwattr $C$DW$25, DW_AT_name("INTx3")
+     418                      .dwattr $C$DW$25, DW_AT_TI_symbol_name("_INTx3")
+     419                      .dwattr $C$DW$25, DW_AT_bit_offset(0x0d)
+     420                      .dwattr $C$DW$25, DW_AT_bit_size(0x01)
+     421                      .dwattr $C$DW$25, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     422                      .dwattr $C$DW$25, DW_AT_accessibility(DW_ACCESS_public)
+     423              
+     424              $C$DW$26        .dwtag  DW_TAG_member
+     425                      .dwattr $C$DW$26, DW_AT_type(*$C$DW$T$19)
+     426                      .dwattr $C$DW$26, DW_AT_name("INTx4")
+     427                      .dwattr $C$DW$26, DW_AT_TI_symbol_name("_INTx4")
+     428                      .dwattr $C$DW$26, DW_AT_bit_offset(0x0c)
+     429                      .dwattr $C$DW$26, DW_AT_bit_size(0x01)
+     430                      .dwattr $C$DW$26, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     431                      .dwattr $C$DW$26, DW_AT_accessibility(DW_ACCESS_public)
+     432              
+     433              $C$DW$27        .dwtag  DW_TAG_member
+     434                      .dwattr $C$DW$27, DW_AT_type(*$C$DW$T$19)
+     435                      .dwattr $C$DW$27, DW_AT_name("INTx5")
+     436                      .dwattr $C$DW$27, DW_AT_TI_symbol_name("_INTx5")
+     437                      .dwattr $C$DW$27, DW_AT_bit_offset(0x0b)
+     438                      .dwattr $C$DW$27, DW_AT_bit_size(0x01)
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE    9
+
+     439                      .dwattr $C$DW$27, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     440                      .dwattr $C$DW$27, DW_AT_accessibility(DW_ACCESS_public)
+     441              
+     442              $C$DW$28        .dwtag  DW_TAG_member
+     443                      .dwattr $C$DW$28, DW_AT_type(*$C$DW$T$19)
+     444                      .dwattr $C$DW$28, DW_AT_name("INTx6")
+     445                      .dwattr $C$DW$28, DW_AT_TI_symbol_name("_INTx6")
+     446                      .dwattr $C$DW$28, DW_AT_bit_offset(0x0a)
+     447                      .dwattr $C$DW$28, DW_AT_bit_size(0x01)
+     448                      .dwattr $C$DW$28, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     449                      .dwattr $C$DW$28, DW_AT_accessibility(DW_ACCESS_public)
+     450              
+     451              $C$DW$29        .dwtag  DW_TAG_member
+     452                      .dwattr $C$DW$29, DW_AT_type(*$C$DW$T$19)
+     453                      .dwattr $C$DW$29, DW_AT_name("INTx7")
+     454                      .dwattr $C$DW$29, DW_AT_TI_symbol_name("_INTx7")
+     455                      .dwattr $C$DW$29, DW_AT_bit_offset(0x09)
+     456                      .dwattr $C$DW$29, DW_AT_bit_size(0x01)
+     457                      .dwattr $C$DW$29, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     458                      .dwattr $C$DW$29, DW_AT_accessibility(DW_ACCESS_public)
+     459              
+     460              $C$DW$30        .dwtag  DW_TAG_member
+     461                      .dwattr $C$DW$30, DW_AT_type(*$C$DW$T$19)
+     462                      .dwattr $C$DW$30, DW_AT_name("INTx8")
+     463                      .dwattr $C$DW$30, DW_AT_TI_symbol_name("_INTx8")
+     464                      .dwattr $C$DW$30, DW_AT_bit_offset(0x08)
+     465                      .dwattr $C$DW$30, DW_AT_bit_size(0x01)
+     466                      .dwattr $C$DW$30, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     467                      .dwattr $C$DW$30, DW_AT_accessibility(DW_ACCESS_public)
+     468              
+     469              $C$DW$31        .dwtag  DW_TAG_member
+     470                      .dwattr $C$DW$31, DW_AT_type(*$C$DW$T$19)
+     471                      .dwattr $C$DW$31, DW_AT_name("rsvd")
+     472                      .dwattr $C$DW$31, DW_AT_TI_symbol_name("_rsvd")
+     473                      .dwattr $C$DW$31, DW_AT_bit_offset(0x00)
+     474                      .dwattr $C$DW$31, DW_AT_bit_size(0x08)
+     475                      .dwattr $C$DW$31, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     476                      .dwattr $C$DW$31, DW_AT_accessibility(DW_ACCESS_public)
+     477              
+     478                      .dwendtag $C$DW$T$24
+     479              
+     480              
+     481              $C$DW$T$25      .dwtag  DW_TAG_union_type
+     482                      .dwattr $C$DW$T$25, DW_AT_name("PIEIER_REG")
+     483                      .dwattr $C$DW$T$25, DW_AT_byte_size(0x01)
+     484              $C$DW$32        .dwtag  DW_TAG_member
+     485                      .dwattr $C$DW$32, DW_AT_type(*$C$DW$T$19)
+     486                      .dwattr $C$DW$32, DW_AT_name("all")
+     487                      .dwattr $C$DW$32, DW_AT_TI_symbol_name("_all")
+     488                      .dwattr $C$DW$32, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     489                      .dwattr $C$DW$32, DW_AT_accessibility(DW_ACCESS_public)
+     490              
+     491              $C$DW$33        .dwtag  DW_TAG_member
+     492                      .dwattr $C$DW$33, DW_AT_type(*$C$DW$T$24)
+     493                      .dwattr $C$DW$33, DW_AT_name("bit")
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   10
+
+     494                      .dwattr $C$DW$33, DW_AT_TI_symbol_name("_bit")
+     495                      .dwattr $C$DW$33, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     496                      .dwattr $C$DW$33, DW_AT_accessibility(DW_ACCESS_public)
+     497              
+     498                      .dwendtag $C$DW$T$25
+     499              
+     500              
+     501              $C$DW$T$26      .dwtag  DW_TAG_structure_type
+     502                      .dwattr $C$DW$T$26, DW_AT_name("PIEIFR_BITS")
+     503                      .dwattr $C$DW$T$26, DW_AT_byte_size(0x01)
+     504              $C$DW$34        .dwtag  DW_TAG_member
+     505                      .dwattr $C$DW$34, DW_AT_type(*$C$DW$T$19)
+     506                      .dwattr $C$DW$34, DW_AT_name("INTx1")
+     507                      .dwattr $C$DW$34, DW_AT_TI_symbol_name("_INTx1")
+     508                      .dwattr $C$DW$34, DW_AT_bit_offset(0x0f)
+     509                      .dwattr $C$DW$34, DW_AT_bit_size(0x01)
+     510                      .dwattr $C$DW$34, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     511                      .dwattr $C$DW$34, DW_AT_accessibility(DW_ACCESS_public)
+     512              
+     513              $C$DW$35        .dwtag  DW_TAG_member
+     514                      .dwattr $C$DW$35, DW_AT_type(*$C$DW$T$19)
+     515                      .dwattr $C$DW$35, DW_AT_name("INTx2")
+     516                      .dwattr $C$DW$35, DW_AT_TI_symbol_name("_INTx2")
+     517                      .dwattr $C$DW$35, DW_AT_bit_offset(0x0e)
+     518                      .dwattr $C$DW$35, DW_AT_bit_size(0x01)
+     519                      .dwattr $C$DW$35, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     520                      .dwattr $C$DW$35, DW_AT_accessibility(DW_ACCESS_public)
+     521              
+     522              $C$DW$36        .dwtag  DW_TAG_member
+     523                      .dwattr $C$DW$36, DW_AT_type(*$C$DW$T$19)
+     524                      .dwattr $C$DW$36, DW_AT_name("INTx3")
+     525                      .dwattr $C$DW$36, DW_AT_TI_symbol_name("_INTx3")
+     526                      .dwattr $C$DW$36, DW_AT_bit_offset(0x0d)
+     527                      .dwattr $C$DW$36, DW_AT_bit_size(0x01)
+     528                      .dwattr $C$DW$36, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     529                      .dwattr $C$DW$36, DW_AT_accessibility(DW_ACCESS_public)
+     530              
+     531              $C$DW$37        .dwtag  DW_TAG_member
+     532                      .dwattr $C$DW$37, DW_AT_type(*$C$DW$T$19)
+     533                      .dwattr $C$DW$37, DW_AT_name("INTx4")
+     534                      .dwattr $C$DW$37, DW_AT_TI_symbol_name("_INTx4")
+     535                      .dwattr $C$DW$37, DW_AT_bit_offset(0x0c)
+     536                      .dwattr $C$DW$37, DW_AT_bit_size(0x01)
+     537                      .dwattr $C$DW$37, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     538                      .dwattr $C$DW$37, DW_AT_accessibility(DW_ACCESS_public)
+     539              
+     540              $C$DW$38        .dwtag  DW_TAG_member
+     541                      .dwattr $C$DW$38, DW_AT_type(*$C$DW$T$19)
+     542                      .dwattr $C$DW$38, DW_AT_name("INTx5")
+     543                      .dwattr $C$DW$38, DW_AT_TI_symbol_name("_INTx5")
+     544                      .dwattr $C$DW$38, DW_AT_bit_offset(0x0b)
+     545                      .dwattr $C$DW$38, DW_AT_bit_size(0x01)
+     546                      .dwattr $C$DW$38, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     547                      .dwattr $C$DW$38, DW_AT_accessibility(DW_ACCESS_public)
+     548              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   11
+
+     549              $C$DW$39        .dwtag  DW_TAG_member
+     550                      .dwattr $C$DW$39, DW_AT_type(*$C$DW$T$19)
+     551                      .dwattr $C$DW$39, DW_AT_name("INTx6")
+     552                      .dwattr $C$DW$39, DW_AT_TI_symbol_name("_INTx6")
+     553                      .dwattr $C$DW$39, DW_AT_bit_offset(0x0a)
+     554                      .dwattr $C$DW$39, DW_AT_bit_size(0x01)
+     555                      .dwattr $C$DW$39, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     556                      .dwattr $C$DW$39, DW_AT_accessibility(DW_ACCESS_public)
+     557              
+     558              $C$DW$40        .dwtag  DW_TAG_member
+     559                      .dwattr $C$DW$40, DW_AT_type(*$C$DW$T$19)
+     560                      .dwattr $C$DW$40, DW_AT_name("INTx7")
+     561                      .dwattr $C$DW$40, DW_AT_TI_symbol_name("_INTx7")
+     562                      .dwattr $C$DW$40, DW_AT_bit_offset(0x09)
+     563                      .dwattr $C$DW$40, DW_AT_bit_size(0x01)
+     564                      .dwattr $C$DW$40, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     565                      .dwattr $C$DW$40, DW_AT_accessibility(DW_ACCESS_public)
+     566              
+     567              $C$DW$41        .dwtag  DW_TAG_member
+     568                      .dwattr $C$DW$41, DW_AT_type(*$C$DW$T$19)
+     569                      .dwattr $C$DW$41, DW_AT_name("INTx8")
+     570                      .dwattr $C$DW$41, DW_AT_TI_symbol_name("_INTx8")
+     571                      .dwattr $C$DW$41, DW_AT_bit_offset(0x08)
+     572                      .dwattr $C$DW$41, DW_AT_bit_size(0x01)
+     573                      .dwattr $C$DW$41, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     574                      .dwattr $C$DW$41, DW_AT_accessibility(DW_ACCESS_public)
+     575              
+     576              $C$DW$42        .dwtag  DW_TAG_member
+     577                      .dwattr $C$DW$42, DW_AT_type(*$C$DW$T$19)
+     578                      .dwattr $C$DW$42, DW_AT_name("rsvd")
+     579                      .dwattr $C$DW$42, DW_AT_TI_symbol_name("_rsvd")
+     580                      .dwattr $C$DW$42, DW_AT_bit_offset(0x00)
+     581                      .dwattr $C$DW$42, DW_AT_bit_size(0x08)
+     582                      .dwattr $C$DW$42, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     583                      .dwattr $C$DW$42, DW_AT_accessibility(DW_ACCESS_public)
+     584              
+     585                      .dwendtag $C$DW$T$26
+     586              
+     587              
+     588              $C$DW$T$27      .dwtag  DW_TAG_union_type
+     589                      .dwattr $C$DW$T$27, DW_AT_name("PIEIFR_REG")
+     590                      .dwattr $C$DW$T$27, DW_AT_byte_size(0x01)
+     591              $C$DW$43        .dwtag  DW_TAG_member
+     592                      .dwattr $C$DW$43, DW_AT_type(*$C$DW$T$19)
+     593                      .dwattr $C$DW$43, DW_AT_name("all")
+     594                      .dwattr $C$DW$43, DW_AT_TI_symbol_name("_all")
+     595                      .dwattr $C$DW$43, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     596                      .dwattr $C$DW$43, DW_AT_accessibility(DW_ACCESS_public)
+     597              
+     598              $C$DW$44        .dwtag  DW_TAG_member
+     599                      .dwattr $C$DW$44, DW_AT_type(*$C$DW$T$26)
+     600                      .dwattr $C$DW$44, DW_AT_name("bit")
+     601                      .dwattr $C$DW$44, DW_AT_TI_symbol_name("_bit")
+     602                      .dwattr $C$DW$44, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     603                      .dwattr $C$DW$44, DW_AT_accessibility(DW_ACCESS_public)
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   12
+
+     604              
+     605                      .dwendtag $C$DW$T$27
+     606              
+     607              
+     608              $C$DW$T$28      .dwtag  DW_TAG_structure_type
+     609                      .dwattr $C$DW$T$28, DW_AT_name("PIE_CTRL_REGS")
+     610                      .dwattr $C$DW$T$28, DW_AT_byte_size(0x1a)
+     611              $C$DW$45        .dwtag  DW_TAG_member
+     612                      .dwattr $C$DW$45, DW_AT_type(*$C$DW$T$23)
+     613                      .dwattr $C$DW$45, DW_AT_name("PIECTRL")
+     614                      .dwattr $C$DW$45, DW_AT_TI_symbol_name("_PIECTRL")
+     615                      .dwattr $C$DW$45, DW_AT_data_member_location[DW_OP_plus_uconst 0x0]
+     616                      .dwattr $C$DW$45, DW_AT_accessibility(DW_ACCESS_public)
+     617              
+     618              $C$DW$46        .dwtag  DW_TAG_member
+     619                      .dwattr $C$DW$46, DW_AT_type(*$C$DW$T$21)
+     620                      .dwattr $C$DW$46, DW_AT_name("PIEACK")
+     621                      .dwattr $C$DW$46, DW_AT_TI_symbol_name("_PIEACK")
+     622                      .dwattr $C$DW$46, DW_AT_data_member_location[DW_OP_plus_uconst 0x1]
+     623                      .dwattr $C$DW$46, DW_AT_accessibility(DW_ACCESS_public)
+     624              
+     625              $C$DW$47        .dwtag  DW_TAG_member
+     626                      .dwattr $C$DW$47, DW_AT_type(*$C$DW$T$25)
+     627                      .dwattr $C$DW$47, DW_AT_name("PIEIER1")
+     628                      .dwattr $C$DW$47, DW_AT_TI_symbol_name("_PIEIER1")
+     629                      .dwattr $C$DW$47, DW_AT_data_member_location[DW_OP_plus_uconst 0x2]
+     630                      .dwattr $C$DW$47, DW_AT_accessibility(DW_ACCESS_public)
+     631              
+     632              $C$DW$48        .dwtag  DW_TAG_member
+     633                      .dwattr $C$DW$48, DW_AT_type(*$C$DW$T$27)
+     634                      .dwattr $C$DW$48, DW_AT_name("PIEIFR1")
+     635                      .dwattr $C$DW$48, DW_AT_TI_symbol_name("_PIEIFR1")
+     636                      .dwattr $C$DW$48, DW_AT_data_member_location[DW_OP_plus_uconst 0x3]
+     637                      .dwattr $C$DW$48, DW_AT_accessibility(DW_ACCESS_public)
+     638              
+     639              $C$DW$49        .dwtag  DW_TAG_member
+     640                      .dwattr $C$DW$49, DW_AT_type(*$C$DW$T$25)
+     641                      .dwattr $C$DW$49, DW_AT_name("PIEIER2")
+     642                      .dwattr $C$DW$49, DW_AT_TI_symbol_name("_PIEIER2")
+     643                      .dwattr $C$DW$49, DW_AT_data_member_location[DW_OP_plus_uconst 0x4]
+     644                      .dwattr $C$DW$49, DW_AT_accessibility(DW_ACCESS_public)
+     645              
+     646              $C$DW$50        .dwtag  DW_TAG_member
+     647                      .dwattr $C$DW$50, DW_AT_type(*$C$DW$T$27)
+     648                      .dwattr $C$DW$50, DW_AT_name("PIEIFR2")
+     649                      .dwattr $C$DW$50, DW_AT_TI_symbol_name("_PIEIFR2")
+     650                      .dwattr $C$DW$50, DW_AT_data_member_location[DW_OP_plus_uconst 0x5]
+     651                      .dwattr $C$DW$50, DW_AT_accessibility(DW_ACCESS_public)
+     652              
+     653              $C$DW$51        .dwtag  DW_TAG_member
+     654                      .dwattr $C$DW$51, DW_AT_type(*$C$DW$T$25)
+     655                      .dwattr $C$DW$51, DW_AT_name("PIEIER3")
+     656                      .dwattr $C$DW$51, DW_AT_TI_symbol_name("_PIEIER3")
+     657                      .dwattr $C$DW$51, DW_AT_data_member_location[DW_OP_plus_uconst 0x6]
+     658                      .dwattr $C$DW$51, DW_AT_accessibility(DW_ACCESS_public)
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   13
+
+     659              
+     660              $C$DW$52        .dwtag  DW_TAG_member
+     661                      .dwattr $C$DW$52, DW_AT_type(*$C$DW$T$27)
+     662                      .dwattr $C$DW$52, DW_AT_name("PIEIFR3")
+     663                      .dwattr $C$DW$52, DW_AT_TI_symbol_name("_PIEIFR3")
+     664                      .dwattr $C$DW$52, DW_AT_data_member_location[DW_OP_plus_uconst 0x7]
+     665                      .dwattr $C$DW$52, DW_AT_accessibility(DW_ACCESS_public)
+     666              
+     667              $C$DW$53        .dwtag  DW_TAG_member
+     668                      .dwattr $C$DW$53, DW_AT_type(*$C$DW$T$25)
+     669                      .dwattr $C$DW$53, DW_AT_name("PIEIER4")
+     670                      .dwattr $C$DW$53, DW_AT_TI_symbol_name("_PIEIER4")
+     671                      .dwattr $C$DW$53, DW_AT_data_member_location[DW_OP_plus_uconst 0x8]
+     672                      .dwattr $C$DW$53, DW_AT_accessibility(DW_ACCESS_public)
+     673              
+     674              $C$DW$54        .dwtag  DW_TAG_member
+     675                      .dwattr $C$DW$54, DW_AT_type(*$C$DW$T$27)
+     676                      .dwattr $C$DW$54, DW_AT_name("PIEIFR4")
+     677                      .dwattr $C$DW$54, DW_AT_TI_symbol_name("_PIEIFR4")
+     678                      .dwattr $C$DW$54, DW_AT_data_member_location[DW_OP_plus_uconst 0x9]
+     679                      .dwattr $C$DW$54, DW_AT_accessibility(DW_ACCESS_public)
+     680              
+     681              $C$DW$55        .dwtag  DW_TAG_member
+     682                      .dwattr $C$DW$55, DW_AT_type(*$C$DW$T$25)
+     683                      .dwattr $C$DW$55, DW_AT_name("PIEIER5")
+     684                      .dwattr $C$DW$55, DW_AT_TI_symbol_name("_PIEIER5")
+     685                      .dwattr $C$DW$55, DW_AT_data_member_location[DW_OP_plus_uconst 0xa]
+     686                      .dwattr $C$DW$55, DW_AT_accessibility(DW_ACCESS_public)
+     687              
+     688              $C$DW$56        .dwtag  DW_TAG_member
+     689                      .dwattr $C$DW$56, DW_AT_type(*$C$DW$T$27)
+     690                      .dwattr $C$DW$56, DW_AT_name("PIEIFR5")
+     691                      .dwattr $C$DW$56, DW_AT_TI_symbol_name("_PIEIFR5")
+     692                      .dwattr $C$DW$56, DW_AT_data_member_location[DW_OP_plus_uconst 0xb]
+     693                      .dwattr $C$DW$56, DW_AT_accessibility(DW_ACCESS_public)
+     694              
+     695              $C$DW$57        .dwtag  DW_TAG_member
+     696                      .dwattr $C$DW$57, DW_AT_type(*$C$DW$T$25)
+     697                      .dwattr $C$DW$57, DW_AT_name("PIEIER6")
+     698                      .dwattr $C$DW$57, DW_AT_TI_symbol_name("_PIEIER6")
+     699                      .dwattr $C$DW$57, DW_AT_data_member_location[DW_OP_plus_uconst 0xc]
+     700                      .dwattr $C$DW$57, DW_AT_accessibility(DW_ACCESS_public)
+     701              
+     702              $C$DW$58        .dwtag  DW_TAG_member
+     703                      .dwattr $C$DW$58, DW_AT_type(*$C$DW$T$27)
+     704                      .dwattr $C$DW$58, DW_AT_name("PIEIFR6")
+     705                      .dwattr $C$DW$58, DW_AT_TI_symbol_name("_PIEIFR6")
+     706                      .dwattr $C$DW$58, DW_AT_data_member_location[DW_OP_plus_uconst 0xd]
+     707                      .dwattr $C$DW$58, DW_AT_accessibility(DW_ACCESS_public)
+     708              
+     709              $C$DW$59        .dwtag  DW_TAG_member
+     710                      .dwattr $C$DW$59, DW_AT_type(*$C$DW$T$25)
+     711                      .dwattr $C$DW$59, DW_AT_name("PIEIER7")
+     712                      .dwattr $C$DW$59, DW_AT_TI_symbol_name("_PIEIER7")
+     713                      .dwattr $C$DW$59, DW_AT_data_member_location[DW_OP_plus_uconst 0xe]
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   14
+
+     714                      .dwattr $C$DW$59, DW_AT_accessibility(DW_ACCESS_public)
+     715              
+     716              $C$DW$60        .dwtag  DW_TAG_member
+     717                      .dwattr $C$DW$60, DW_AT_type(*$C$DW$T$27)
+     718                      .dwattr $C$DW$60, DW_AT_name("PIEIFR7")
+     719                      .dwattr $C$DW$60, DW_AT_TI_symbol_name("_PIEIFR7")
+     720                      .dwattr $C$DW$60, DW_AT_data_member_location[DW_OP_plus_uconst 0xf]
+     721                      .dwattr $C$DW$60, DW_AT_accessibility(DW_ACCESS_public)
+     722              
+     723              $C$DW$61        .dwtag  DW_TAG_member
+     724                      .dwattr $C$DW$61, DW_AT_type(*$C$DW$T$25)
+     725                      .dwattr $C$DW$61, DW_AT_name("PIEIER8")
+     726                      .dwattr $C$DW$61, DW_AT_TI_symbol_name("_PIEIER8")
+     727                      .dwattr $C$DW$61, DW_AT_data_member_location[DW_OP_plus_uconst 0x10]
+     728                      .dwattr $C$DW$61, DW_AT_accessibility(DW_ACCESS_public)
+     729              
+     730              $C$DW$62        .dwtag  DW_TAG_member
+     731                      .dwattr $C$DW$62, DW_AT_type(*$C$DW$T$27)
+     732                      .dwattr $C$DW$62, DW_AT_name("PIEIFR8")
+     733                      .dwattr $C$DW$62, DW_AT_TI_symbol_name("_PIEIFR8")
+     734                      .dwattr $C$DW$62, DW_AT_data_member_location[DW_OP_plus_uconst 0x11]
+     735                      .dwattr $C$DW$62, DW_AT_accessibility(DW_ACCESS_public)
+     736              
+     737              $C$DW$63        .dwtag  DW_TAG_member
+     738                      .dwattr $C$DW$63, DW_AT_type(*$C$DW$T$25)
+     739                      .dwattr $C$DW$63, DW_AT_name("PIEIER9")
+     740                      .dwattr $C$DW$63, DW_AT_TI_symbol_name("_PIEIER9")
+     741                      .dwattr $C$DW$63, DW_AT_data_member_location[DW_OP_plus_uconst 0x12]
+     742                      .dwattr $C$DW$63, DW_AT_accessibility(DW_ACCESS_public)
+     743              
+     744              $C$DW$64        .dwtag  DW_TAG_member
+     745                      .dwattr $C$DW$64, DW_AT_type(*$C$DW$T$27)
+     746                      .dwattr $C$DW$64, DW_AT_name("PIEIFR9")
+     747                      .dwattr $C$DW$64, DW_AT_TI_symbol_name("_PIEIFR9")
+     748                      .dwattr $C$DW$64, DW_AT_data_member_location[DW_OP_plus_uconst 0x13]
+     749                      .dwattr $C$DW$64, DW_AT_accessibility(DW_ACCESS_public)
+     750              
+     751              $C$DW$65        .dwtag  DW_TAG_member
+     752                      .dwattr $C$DW$65, DW_AT_type(*$C$DW$T$25)
+     753                      .dwattr $C$DW$65, DW_AT_name("PIEIER10")
+     754                      .dwattr $C$DW$65, DW_AT_TI_symbol_name("_PIEIER10")
+     755                      .dwattr $C$DW$65, DW_AT_data_member_location[DW_OP_plus_uconst 0x14]
+     756                      .dwattr $C$DW$65, DW_AT_accessibility(DW_ACCESS_public)
+     757              
+     758              $C$DW$66        .dwtag  DW_TAG_member
+     759                      .dwattr $C$DW$66, DW_AT_type(*$C$DW$T$27)
+     760                      .dwattr $C$DW$66, DW_AT_name("PIEIFR10")
+     761                      .dwattr $C$DW$66, DW_AT_TI_symbol_name("_PIEIFR10")
+     762                      .dwattr $C$DW$66, DW_AT_data_member_location[DW_OP_plus_uconst 0x15]
+     763                      .dwattr $C$DW$66, DW_AT_accessibility(DW_ACCESS_public)
+     764              
+     765              $C$DW$67        .dwtag  DW_TAG_member
+     766                      .dwattr $C$DW$67, DW_AT_type(*$C$DW$T$25)
+     767                      .dwattr $C$DW$67, DW_AT_name("PIEIER11")
+     768                      .dwattr $C$DW$67, DW_AT_TI_symbol_name("_PIEIER11")
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   15
+
+     769                      .dwattr $C$DW$67, DW_AT_data_member_location[DW_OP_plus_uconst 0x16]
+     770                      .dwattr $C$DW$67, DW_AT_accessibility(DW_ACCESS_public)
+     771              
+     772              $C$DW$68        .dwtag  DW_TAG_member
+     773                      .dwattr $C$DW$68, DW_AT_type(*$C$DW$T$27)
+     774                      .dwattr $C$DW$68, DW_AT_name("PIEIFR11")
+     775                      .dwattr $C$DW$68, DW_AT_TI_symbol_name("_PIEIFR11")
+     776                      .dwattr $C$DW$68, DW_AT_data_member_location[DW_OP_plus_uconst 0x17]
+     777                      .dwattr $C$DW$68, DW_AT_accessibility(DW_ACCESS_public)
+     778              
+     779              $C$DW$69        .dwtag  DW_TAG_member
+     780                      .dwattr $C$DW$69, DW_AT_type(*$C$DW$T$25)
+     781                      .dwattr $C$DW$69, DW_AT_name("PIEIER12")
+     782                      .dwattr $C$DW$69, DW_AT_TI_symbol_name("_PIEIER12")
+     783                      .dwattr $C$DW$69, DW_AT_data_member_location[DW_OP_plus_uconst 0x18]
+     784                      .dwattr $C$DW$69, DW_AT_accessibility(DW_ACCESS_public)
+     785              
+     786              $C$DW$70        .dwtag  DW_TAG_member
+     787                      .dwattr $C$DW$70, DW_AT_type(*$C$DW$T$27)
+     788                      .dwattr $C$DW$70, DW_AT_name("PIEIFR12")
+     789                      .dwattr $C$DW$70, DW_AT_TI_symbol_name("_PIEIFR12")
+     790                      .dwattr $C$DW$70, DW_AT_data_member_location[DW_OP_plus_uconst 0x19]
+     791                      .dwattr $C$DW$70, DW_AT_accessibility(DW_ACCESS_public)
+     792              
+     793                      .dwendtag $C$DW$T$28
+     794              
+     795              $C$DW$71        .dwtag  DW_TAG_TI_far_type
+     796                      .dwattr $C$DW$71, DW_AT_type(*$C$DW$T$28)
+     797              
+     798              $C$DW$T$33      .dwtag  DW_TAG_volatile_type
+     799                      .dwattr $C$DW$T$33, DW_AT_type(*$C$DW$71)
+     800              
+     801              $C$DW$T$2       .dwtag  DW_TAG_unspecified_type
+     802                      .dwattr $C$DW$T$2, DW_AT_name("void")
+     803              
+     804              $C$DW$T$4       .dwtag  DW_TAG_base_type
+     805                      .dwattr $C$DW$T$4, DW_AT_encoding(DW_ATE_boolean)
+     806                      .dwattr $C$DW$T$4, DW_AT_name("bool")
+     807                      .dwattr $C$DW$T$4, DW_AT_byte_size(0x01)
+     808              
+     809              $C$DW$T$5       .dwtag  DW_TAG_base_type
+     810                      .dwattr $C$DW$T$5, DW_AT_encoding(DW_ATE_signed_char)
+     811                      .dwattr $C$DW$T$5, DW_AT_name("signed char")
+     812                      .dwattr $C$DW$T$5, DW_AT_byte_size(0x01)
+     813              
+     814              $C$DW$T$6       .dwtag  DW_TAG_base_type
+     815                      .dwattr $C$DW$T$6, DW_AT_encoding(DW_ATE_unsigned_char)
+     816                      .dwattr $C$DW$T$6, DW_AT_name("unsigned char")
+     817                      .dwattr $C$DW$T$6, DW_AT_byte_size(0x01)
+     818              
+     819              $C$DW$T$7       .dwtag  DW_TAG_base_type
+     820                      .dwattr $C$DW$T$7, DW_AT_encoding(DW_ATE_signed_char)
+     821                      .dwattr $C$DW$T$7, DW_AT_name("wchar_t")
+     822                      .dwattr $C$DW$T$7, DW_AT_byte_size(0x01)
+     823              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   16
+
+     824              $C$DW$T$8       .dwtag  DW_TAG_base_type
+     825                      .dwattr $C$DW$T$8, DW_AT_encoding(DW_ATE_signed)
+     826                      .dwattr $C$DW$T$8, DW_AT_name("short")
+     827                      .dwattr $C$DW$T$8, DW_AT_byte_size(0x01)
+     828              
+     829              $C$DW$T$9       .dwtag  DW_TAG_base_type
+     830                      .dwattr $C$DW$T$9, DW_AT_encoding(DW_ATE_unsigned)
+     831                      .dwattr $C$DW$T$9, DW_AT_name("unsigned short")
+     832                      .dwattr $C$DW$T$9, DW_AT_byte_size(0x01)
+     833              
+     834              $C$DW$T$10      .dwtag  DW_TAG_base_type
+     835                      .dwattr $C$DW$T$10, DW_AT_encoding(DW_ATE_signed)
+     836                      .dwattr $C$DW$T$10, DW_AT_name("int")
+     837                      .dwattr $C$DW$T$10, DW_AT_byte_size(0x01)
+     838              
+     839              $C$DW$T$11      .dwtag  DW_TAG_base_type
+     840                      .dwattr $C$DW$T$11, DW_AT_encoding(DW_ATE_unsigned)
+     841                      .dwattr $C$DW$T$11, DW_AT_name("unsigned int")
+     842                      .dwattr $C$DW$T$11, DW_AT_byte_size(0x01)
+     843              
+     844              $C$DW$T$19      .dwtag  DW_TAG_typedef
+     845                      .dwattr $C$DW$T$19, DW_AT_name("Uint16")
+     846                      .dwattr $C$DW$T$19, DW_AT_type(*$C$DW$T$11)
+     847                      .dwattr $C$DW$T$19, DW_AT_language(DW_LANG_C)
+     848              
+     849              $C$DW$T$12      .dwtag  DW_TAG_base_type
+     850                      .dwattr $C$DW$T$12, DW_AT_encoding(DW_ATE_signed)
+     851                      .dwattr $C$DW$T$12, DW_AT_name("long")
+     852                      .dwattr $C$DW$T$12, DW_AT_byte_size(0x02)
+     853              
+     854              $C$DW$T$13      .dwtag  DW_TAG_base_type
+     855                      .dwattr $C$DW$T$13, DW_AT_encoding(DW_ATE_unsigned)
+     856                      .dwattr $C$DW$T$13, DW_AT_name("unsigned long")
+     857                      .dwattr $C$DW$T$13, DW_AT_byte_size(0x02)
+     858              
+     859              $C$DW$T$14      .dwtag  DW_TAG_base_type
+     860                      .dwattr $C$DW$T$14, DW_AT_encoding(DW_ATE_signed)
+     861                      .dwattr $C$DW$T$14, DW_AT_name("long long")
+     862                      .dwattr $C$DW$T$14, DW_AT_byte_size(0x04)
+     863              
+     864              $C$DW$T$15      .dwtag  DW_TAG_base_type
+     865                      .dwattr $C$DW$T$15, DW_AT_encoding(DW_ATE_unsigned)
+     866                      .dwattr $C$DW$T$15, DW_AT_name("unsigned long long")
+     867                      .dwattr $C$DW$T$15, DW_AT_byte_size(0x04)
+     868              
+     869              $C$DW$T$16      .dwtag  DW_TAG_base_type
+     870                      .dwattr $C$DW$T$16, DW_AT_encoding(DW_ATE_float)
+     871                      .dwattr $C$DW$T$16, DW_AT_name("float")
+     872                      .dwattr $C$DW$T$16, DW_AT_byte_size(0x02)
+     873              
+     874              $C$DW$T$17      .dwtag  DW_TAG_base_type
+     875                      .dwattr $C$DW$T$17, DW_AT_encoding(DW_ATE_float)
+     876                      .dwattr $C$DW$T$17, DW_AT_name("double")
+     877                      .dwattr $C$DW$T$17, DW_AT_byte_size(0x02)
+     878              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   17
+
+     879              $C$DW$T$18      .dwtag  DW_TAG_base_type
+     880                      .dwattr $C$DW$T$18, DW_AT_encoding(DW_ATE_float)
+     881                      .dwattr $C$DW$T$18, DW_AT_name("long double")
+     882                      .dwattr $C$DW$T$18, DW_AT_byte_size(0x04)
+     883              
+     884                      .dwattr $C$DW$CU, DW_AT_language(DW_LANG_C)
+     885              
+     886              ;***************************************************************
+     887              ;* DWARF CIE ENTRIES                                           *
+     888              ;***************************************************************
+     889              
+     890              $C$DW$CIE       .dwcie 26
+     891                      .dwcfi  cfa_register, 20
+     892                      .dwcfi  cfa_offset, 0
+     893                      .dwcfi  undefined, 0
+     894                      .dwcfi  undefined, 1
+     895                      .dwcfi  undefined, 2
+     896                      .dwcfi  undefined, 3
+     897                      .dwcfi  undefined, 20
+     898                      .dwcfi  undefined, 21
+     899                      .dwcfi  undefined, 22
+     900                      .dwcfi  undefined, 23
+     901                      .dwcfi  undefined, 24
+     902                      .dwcfi  undefined, 25
+     903                      .dwcfi  undefined, 26
+     904                      .dwcfi  same_value, 28
+     905                      .dwcfi  undefined, 29
+     906                      .dwcfi  undefined, 30
+     907                      .dwcfi  undefined, 31
+     908                      .dwcfi  undefined, 32
+     909                      .dwcfi  undefined, 33
+     910                      .dwcfi  undefined, 34
+     911                      .dwcfi  undefined, 35
+     912                      .dwcfi  undefined, 36
+     913                      .dwcfi  undefined, 37
+     914                      .dwcfi  undefined, 38
+     915                      .dwcfi  undefined, 75
+     916                      .dwcfi  undefined, 76
+     917                      .dwcfi  undefined, 77
+     918                      .dwcfi  undefined, 4
+     919                      .dwcfi  undefined, 5
+     920                      .dwcfi  same_value, 6
+     921                      .dwcfi  same_value, 7
+     922                      .dwcfi  same_value, 8
+     923                      .dwcfi  same_value, 9
+     924                      .dwcfi  same_value, 10
+     925                      .dwcfi  same_value, 11
+     926                      .dwcfi  undefined, 12
+     927                      .dwcfi  undefined, 13
+     928                      .dwcfi  undefined, 14
+     929                      .dwcfi  undefined, 15
+     930                      .dwcfi  undefined, 16
+     931                      .dwcfi  undefined, 17
+     932                      .dwcfi  undefined, 18
+     933                      .dwcfi  undefined, 19
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   18
+
+     934                      .dwcfi  undefined, 43
+     935                      .dwcfi  undefined, 44
+     936                      .dwcfi  undefined, 47
+     937                      .dwcfi  undefined, 48
+     938                      .dwcfi  undefined, 51
+     939                      .dwcfi  undefined, 52
+     940                      .dwcfi  undefined, 55
+     941                      .dwcfi  undefined, 56
+     942                      .dwcfi  same_value, 59
+     943                      .dwcfi  same_value, 60
+     944                      .dwcfi  same_value, 63
+     945                      .dwcfi  same_value, 64
+     946                      .dwcfi  same_value, 67
+     947                      .dwcfi  same_value, 68
+     948                      .dwcfi  same_value, 71
+     949                      .dwcfi  same_value, 72
+     950                      .dwcfi  undefined, 73
+     951                      .dwcfi  undefined, 74
+     952                      .dwcfi  undefined, 39
+     953                      .dwcfi  undefined, 40
+     954                      .dwcfi  undefined, 27
+     955                      .dwendentry
+     956              
+     957              ;***************************************************************
+     958              ;* DWARF REGISTER MAP                                          *
+     959              ;***************************************************************
+     960              
+     961              $C$DW$72        .dwtag  DW_TAG_TI_assign_register
+     962                      .dwattr $C$DW$72, DW_AT_name("AL")
+     963                      .dwattr $C$DW$72, DW_AT_location[DW_OP_reg0]
+     964              
+     965              $C$DW$73        .dwtag  DW_TAG_TI_assign_register
+     966                      .dwattr $C$DW$73, DW_AT_name("AH")
+     967                      .dwattr $C$DW$73, DW_AT_location[DW_OP_reg1]
+     968              
+     969              $C$DW$74        .dwtag  DW_TAG_TI_assign_register
+     970                      .dwattr $C$DW$74, DW_AT_name("PL")
+     971                      .dwattr $C$DW$74, DW_AT_location[DW_OP_reg2]
+     972              
+     973              $C$DW$75        .dwtag  DW_TAG_TI_assign_register
+     974                      .dwattr $C$DW$75, DW_AT_name("PH")
+     975                      .dwattr $C$DW$75, DW_AT_location[DW_OP_reg3]
+     976              
+     977              $C$DW$76        .dwtag  DW_TAG_TI_assign_register
+     978                      .dwattr $C$DW$76, DW_AT_name("SP")
+     979                      .dwattr $C$DW$76, DW_AT_location[DW_OP_reg20]
+     980              
+     981              $C$DW$77        .dwtag  DW_TAG_TI_assign_register
+     982                      .dwattr $C$DW$77, DW_AT_name("XT")
+     983                      .dwattr $C$DW$77, DW_AT_location[DW_OP_reg21]
+     984              
+     985              $C$DW$78        .dwtag  DW_TAG_TI_assign_register
+     986                      .dwattr $C$DW$78, DW_AT_name("T")
+     987                      .dwattr $C$DW$78, DW_AT_location[DW_OP_reg22]
+     988              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   19
+
+     989              $C$DW$79        .dwtag  DW_TAG_TI_assign_register
+     990                      .dwattr $C$DW$79, DW_AT_name("ST0")
+     991                      .dwattr $C$DW$79, DW_AT_location[DW_OP_reg23]
+     992              
+     993              $C$DW$80        .dwtag  DW_TAG_TI_assign_register
+     994                      .dwattr $C$DW$80, DW_AT_name("ST1")
+     995                      .dwattr $C$DW$80, DW_AT_location[DW_OP_reg24]
+     996              
+     997              $C$DW$81        .dwtag  DW_TAG_TI_assign_register
+     998                      .dwattr $C$DW$81, DW_AT_name("PC")
+     999                      .dwattr $C$DW$81, DW_AT_location[DW_OP_reg25]
+    1000              
+    1001              $C$DW$82        .dwtag  DW_TAG_TI_assign_register
+    1002                      .dwattr $C$DW$82, DW_AT_name("RPC")
+    1003                      .dwattr $C$DW$82, DW_AT_location[DW_OP_reg26]
+    1004              
+    1005              $C$DW$83        .dwtag  DW_TAG_TI_assign_register
+    1006                      .dwattr $C$DW$83, DW_AT_name("FP")
+    1007                      .dwattr $C$DW$83, DW_AT_location[DW_OP_reg28]
+    1008              
+    1009              $C$DW$84        .dwtag  DW_TAG_TI_assign_register
+    1010                      .dwattr $C$DW$84, DW_AT_name("DP")
+    1011                      .dwattr $C$DW$84, DW_AT_location[DW_OP_reg29]
+    1012              
+    1013              $C$DW$85        .dwtag  DW_TAG_TI_assign_register
+    1014                      .dwattr $C$DW$85, DW_AT_name("SXM")
+    1015                      .dwattr $C$DW$85, DW_AT_location[DW_OP_reg30]
+    1016              
+    1017              $C$DW$86        .dwtag  DW_TAG_TI_assign_register
+    1018                      .dwattr $C$DW$86, DW_AT_name("PM")
+    1019                      .dwattr $C$DW$86, DW_AT_location[DW_OP_reg31]
+    1020              
+    1021              $C$DW$87        .dwtag  DW_TAG_TI_assign_register
+    1022                      .dwattr $C$DW$87, DW_AT_name("OVM")
+    1023                      .dwattr $C$DW$87, DW_AT_location[DW_OP_regx 0x20]
+    1024              
+    1025              $C$DW$88        .dwtag  DW_TAG_TI_assign_register
+    1026                      .dwattr $C$DW$88, DW_AT_name("PAGE0")
+    1027                      .dwattr $C$DW$88, DW_AT_location[DW_OP_regx 0x21]
+    1028              
+    1029              $C$DW$89        .dwtag  DW_TAG_TI_assign_register
+    1030                      .dwattr $C$DW$89, DW_AT_name("AMODE")
+    1031                      .dwattr $C$DW$89, DW_AT_location[DW_OP_regx 0x22]
+    1032              
+    1033              $C$DW$90        .dwtag  DW_TAG_TI_assign_register
+    1034                      .dwattr $C$DW$90, DW_AT_name("INTM")
+    1035                      .dwattr $C$DW$90, DW_AT_location[DW_OP_regx 0x23]
+    1036              
+    1037              $C$DW$91        .dwtag  DW_TAG_TI_assign_register
+    1038                      .dwattr $C$DW$91, DW_AT_name("IFR")
+    1039                      .dwattr $C$DW$91, DW_AT_location[DW_OP_regx 0x24]
+    1040              
+    1041              $C$DW$92        .dwtag  DW_TAG_TI_assign_register
+    1042                      .dwattr $C$DW$92, DW_AT_name("IER")
+    1043                      .dwattr $C$DW$92, DW_AT_location[DW_OP_regx 0x25]
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   20
+
+    1044              
+    1045              $C$DW$93        .dwtag  DW_TAG_TI_assign_register
+    1046                      .dwattr $C$DW$93, DW_AT_name("V")
+    1047                      .dwattr $C$DW$93, DW_AT_location[DW_OP_regx 0x26]
+    1048              
+    1049              $C$DW$94        .dwtag  DW_TAG_TI_assign_register
+    1050                      .dwattr $C$DW$94, DW_AT_name("PSEUDOH")
+    1051                      .dwattr $C$DW$94, DW_AT_location[DW_OP_regx 0x4c]
+    1052              
+    1053              $C$DW$95        .dwtag  DW_TAG_TI_assign_register
+    1054                      .dwattr $C$DW$95, DW_AT_name("VOL")
+    1055                      .dwattr $C$DW$95, DW_AT_location[DW_OP_regx 0x4d]
+    1056              
+    1057              $C$DW$96        .dwtag  DW_TAG_TI_assign_register
+    1058                      .dwattr $C$DW$96, DW_AT_name("AR0")
+    1059                      .dwattr $C$DW$96, DW_AT_location[DW_OP_reg4]
+    1060              
+    1061              $C$DW$97        .dwtag  DW_TAG_TI_assign_register
+    1062                      .dwattr $C$DW$97, DW_AT_name("XAR0")
+    1063                      .dwattr $C$DW$97, DW_AT_location[DW_OP_reg5]
+    1064              
+    1065              $C$DW$98        .dwtag  DW_TAG_TI_assign_register
+    1066                      .dwattr $C$DW$98, DW_AT_name("AR1")
+    1067                      .dwattr $C$DW$98, DW_AT_location[DW_OP_reg6]
+    1068              
+    1069              $C$DW$99        .dwtag  DW_TAG_TI_assign_register
+    1070                      .dwattr $C$DW$99, DW_AT_name("XAR1")
+    1071                      .dwattr $C$DW$99, DW_AT_location[DW_OP_reg7]
+    1072              
+    1073              $C$DW$100       .dwtag  DW_TAG_TI_assign_register
+    1074                      .dwattr $C$DW$100, DW_AT_name("AR2")
+    1075                      .dwattr $C$DW$100, DW_AT_location[DW_OP_reg8]
+    1076              
+    1077              $C$DW$101       .dwtag  DW_TAG_TI_assign_register
+    1078                      .dwattr $C$DW$101, DW_AT_name("XAR2")
+    1079                      .dwattr $C$DW$101, DW_AT_location[DW_OP_reg9]
+    1080              
+    1081              $C$DW$102       .dwtag  DW_TAG_TI_assign_register
+    1082                      .dwattr $C$DW$102, DW_AT_name("AR3")
+    1083                      .dwattr $C$DW$102, DW_AT_location[DW_OP_reg10]
+    1084              
+    1085              $C$DW$103       .dwtag  DW_TAG_TI_assign_register
+    1086                      .dwattr $C$DW$103, DW_AT_name("XAR3")
+    1087                      .dwattr $C$DW$103, DW_AT_location[DW_OP_reg11]
+    1088              
+    1089              $C$DW$104       .dwtag  DW_TAG_TI_assign_register
+    1090                      .dwattr $C$DW$104, DW_AT_name("AR4")
+    1091                      .dwattr $C$DW$104, DW_AT_location[DW_OP_reg12]
+    1092              
+    1093              $C$DW$105       .dwtag  DW_TAG_TI_assign_register
+    1094                      .dwattr $C$DW$105, DW_AT_name("XAR4")
+    1095                      .dwattr $C$DW$105, DW_AT_location[DW_OP_reg13]
+    1096              
+    1097              $C$DW$106       .dwtag  DW_TAG_TI_assign_register
+    1098                      .dwattr $C$DW$106, DW_AT_name("AR5")
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   21
+
+    1099                      .dwattr $C$DW$106, DW_AT_location[DW_OP_reg14]
+    1100              
+    1101              $C$DW$107       .dwtag  DW_TAG_TI_assign_register
+    1102                      .dwattr $C$DW$107, DW_AT_name("XAR5")
+    1103                      .dwattr $C$DW$107, DW_AT_location[DW_OP_reg15]
+    1104              
+    1105              $C$DW$108       .dwtag  DW_TAG_TI_assign_register
+    1106                      .dwattr $C$DW$108, DW_AT_name("AR6")
+    1107                      .dwattr $C$DW$108, DW_AT_location[DW_OP_reg16]
+    1108              
+    1109              $C$DW$109       .dwtag  DW_TAG_TI_assign_register
+    1110                      .dwattr $C$DW$109, DW_AT_name("XAR6")
+    1111                      .dwattr $C$DW$109, DW_AT_location[DW_OP_reg17]
+    1112              
+    1113              $C$DW$110       .dwtag  DW_TAG_TI_assign_register
+    1114                      .dwattr $C$DW$110, DW_AT_name("AR7")
+    1115                      .dwattr $C$DW$110, DW_AT_location[DW_OP_reg18]
+    1116              
+    1117              $C$DW$111       .dwtag  DW_TAG_TI_assign_register
+    1118                      .dwattr $C$DW$111, DW_AT_name("XAR7")
+    1119                      .dwattr $C$DW$111, DW_AT_location[DW_OP_reg19]
+    1120              
+    1121              $C$DW$112       .dwtag  DW_TAG_TI_assign_register
+    1122                      .dwattr $C$DW$112, DW_AT_name("R0HL")
+    1123                      .dwattr $C$DW$112, DW_AT_location[DW_OP_regx 0x2b]
+    1124              
+    1125              $C$DW$113       .dwtag  DW_TAG_TI_assign_register
+    1126                      .dwattr $C$DW$113, DW_AT_name("R0H")
+    1127                      .dwattr $C$DW$113, DW_AT_location[DW_OP_regx 0x2c]
+    1128              
+    1129              $C$DW$114       .dwtag  DW_TAG_TI_assign_register
+    1130                      .dwattr $C$DW$114, DW_AT_name("R1HL")
+    1131                      .dwattr $C$DW$114, DW_AT_location[DW_OP_regx 0x2f]
+    1132              
+    1133              $C$DW$115       .dwtag  DW_TAG_TI_assign_register
+    1134                      .dwattr $C$DW$115, DW_AT_name("R1H")
+    1135                      .dwattr $C$DW$115, DW_AT_location[DW_OP_regx 0x30]
+    1136              
+    1137              $C$DW$116       .dwtag  DW_TAG_TI_assign_register
+    1138                      .dwattr $C$DW$116, DW_AT_name("R2HL")
+    1139                      .dwattr $C$DW$116, DW_AT_location[DW_OP_regx 0x33]
+    1140              
+    1141              $C$DW$117       .dwtag  DW_TAG_TI_assign_register
+    1142                      .dwattr $C$DW$117, DW_AT_name("R2H")
+    1143                      .dwattr $C$DW$117, DW_AT_location[DW_OP_regx 0x34]
+    1144              
+    1145              $C$DW$118       .dwtag  DW_TAG_TI_assign_register
+    1146                      .dwattr $C$DW$118, DW_AT_name("R3HL")
+    1147                      .dwattr $C$DW$118, DW_AT_location[DW_OP_regx 0x37]
+    1148              
+    1149              $C$DW$119       .dwtag  DW_TAG_TI_assign_register
+    1150                      .dwattr $C$DW$119, DW_AT_name("R3H")
+    1151                      .dwattr $C$DW$119, DW_AT_location[DW_OP_regx 0x38]
+    1152              
+    1153              $C$DW$120       .dwtag  DW_TAG_TI_assign_register
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:10 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/realease/DSP2833x_PieCtrl.asm                     PAGE   22
+
+    1154                      .dwattr $C$DW$120, DW_AT_name("R4HL")
+    1155                      .dwattr $C$DW$120, DW_AT_location[DW_OP_regx 0x3b]
+    1156              
+    1157              $C$DW$121       .dwtag  DW_TAG_TI_assign_register
+    1158                      .dwattr $C$DW$121, DW_AT_name("R4H")
+    1159                      .dwattr $C$DW$121, DW_AT_location[DW_OP_regx 0x3c]
+    1160              
+    1161              $C$DW$122       .dwtag  DW_TAG_TI_assign_register
+    1162                      .dwattr $C$DW$122, DW_AT_name("R5HL")
+    1163                      .dwattr $C$DW$122, DW_AT_location[DW_OP_regx 0x3f]
+    1164              
+    1165              $C$DW$123       .dwtag  DW_TAG_TI_assign_register
+    1166                      .dwattr $C$DW$123, DW_AT_name("R5H")
+    1167                      .dwattr $C$DW$123, DW_AT_location[DW_OP_regx 0x40]
+    1168              
+    1169              $C$DW$124       .dwtag  DW_TAG_TI_assign_register
+    1170                      .dwattr $C$DW$124, DW_AT_name("R6HL")
+    1171                      .dwattr $C$DW$124, DW_AT_location[DW_OP_regx 0x43]
+    1172              
+    1173              $C$DW$125       .dwtag  DW_TAG_TI_assign_register
+    1174                      .dwattr $C$DW$125, DW_AT_name("R6H")
+    1175                      .dwattr $C$DW$125, DW_AT_location[DW_OP_regx 0x44]
+    1176              
+    1177              $C$DW$126       .dwtag  DW_TAG_TI_assign_register
+    1178                      .dwattr $C$DW$126, DW_AT_name("R7HL")
+    1179                      .dwattr $C$DW$126, DW_AT_location[DW_OP_regx 0x47]
+    1180              
+    1181              $C$DW$127       .dwtag  DW_TAG_TI_assign_register
+    1182                      .dwattr $C$DW$127, DW_AT_name("R7H")
+    1183                      .dwattr $C$DW$127, DW_AT_location[DW_OP_regx 0x48]
+    1184              
+    1185              $C$DW$128       .dwtag  DW_TAG_TI_assign_register
+    1186                      .dwattr $C$DW$128, DW_AT_name("RBL")
+    1187                      .dwattr $C$DW$128, DW_AT_location[DW_OP_regx 0x49]
+    1188              
+    1189              $C$DW$129       .dwtag  DW_TAG_TI_assign_register
+    1190                      .dwattr $C$DW$129, DW_AT_name("RB")
+    1191                      .dwattr $C$DW$129, DW_AT_location[DW_OP_regx 0x4a]
+    1192              
+    1193              $C$DW$130       .dwtag  DW_TAG_TI_assign_register
+    1194                      .dwattr $C$DW$130, DW_AT_name("STFL")
+    1195                      .dwattr $C$DW$130, DW_AT_location[DW_OP_regx 0x27]
+    1196              
+    1197              $C$DW$131       .dwtag  DW_TAG_TI_assign_register
+    1198                      .dwattr $C$DW$131, DW_AT_name("STF")
+    1199                      .dwattr $C$DW$131, DW_AT_location[DW_OP_regx 0x28]
+    1200              
+    1201              $C$DW$132       .dwtag  DW_TAG_TI_assign_register
+    1202                      .dwattr $C$DW$132, DW_AT_name("FPUHAZ")
+    1203                      .dwattr $C$DW$132, DW_AT_location[DW_OP_reg27]
+    1204              
+    1205                      .dwendtag $C$DW$CU
+    1206              
+
+No Assembly Errors, No Assembly Warnings

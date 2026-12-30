@@ -1,0 +1,172 @@
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:01 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/bsp_start.asm                                     PAGE    1
+
+       1              ;
+       2              ;********************************************************************************************************
+       3              ;                                     MICIRUM BOARD SUPPORT PACKAGE
+       4              ;
+       5              ;                             (c) Copyright 2015; Micrium, Inc.; Weston, FL
+       6              ;
+       7              ;                   All rights reserved.  Protected by international copyright laws.
+       8              ;                  Knowledge of the source code may not be used to write a similar
+       9              ;                   product.  This file may only be used in accordance with a license
+      10              ;                   and should not be redistributed in any way.
+      11              ;********************************************************************************************************
+      12              ;
+      13              
+      14              ;
+      15              ;********************************************************************************************************
+      16              ;
+      17              ;                                         BOARD SUPPORT PACKAGE
+      18              ;
+      19              *                                             Delfino 28335
+      20              *                                                on the
+      21              *                                             TMDSDOCK28335
+      22              *                                            Experimenter Kit
+      23              ;
+      24              ; Filename      : bsp_start.asm
+      25              ; Version       : V1.00
+      26              ; Programmer(s) : JFT
+      27              ;********************************************************************************************************
+      28              ;
+      29              
+      30              ;********************************************************************************************************
+      31              ;                                           PUBLIC FUNCTIONS
+      32              ;********************************************************************************************************
+      33              
+      34                ;  .def   _BSP_RAM_StartHere
+      35                      .def   _Flashstart
+      36                      .def   _OTPSelect
+      37              
+      38              ;********************************************************************************************************
+      39              ;                                       EXTERNAL GLOBAL VARIABLES
+      40              ;********************************************************************************************************
+      41              ; extern void OTPBootLoaderChk()
+      42                  .ref   _c_int00                                             ; RTS entry point. Ultimately calls main().
+      43                      .ref   _OTPBootLoaderChk
+      44              
+      45              ;********************************************************************************************************
+      46              ;                                                EQUATES
+      47              ;********************************************************************************************************
+      48              
+      49        7029  WDCR             .set                       0x007029
+      50        7025  WDKEY            .set                       0x007025
+      51        0068  WDCR_WDDIS       .set                       0x0068              ; See Watchdog Control Register Field Descrip
+      52              
+      53              ;***********************************************************************
+      54                  .global  OTPLoaderstart
+      55              
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:01 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/bsp_start.asm                                     PAGE    2
+
+      56              ;***********************************************************************
+      57              ;* Function: BootLoaderstart section
+      58              ;*
+      59              ;* Description: Branch to code starting point
+      60              ;***********************************************************************
+      61              
+      62 00000000           .sect "OTPLoaderstart"  ; 0x380400
+      63              
+      64 00000000       code_otp_start:
+      65 00000000 0040+         LB _OTPSelect   ; _Flashstart      ;  跳到 应用 程序 入口
+         00000001 0011 
+      66              
+      67              
+      68              ;***********************************************************************
+      69                      ;.ref    _CutIO_Ini 
+      70                  .global BootLoaderstart
+      71              
+      72              ;***********************************************************************
+      73              ;* Function: BootLoaderstart section
+      74              ;*
+      75              ;* Description: Branch to code starting point
+      76              ;***********************************************************************
+      77              
+      78 00000000           .sect "BootLoaderstart"  ; 0x33fff6
+      79              
+      80 00000000       code_start:
+      81 00000000 0040+         LB _OTPSelect   ; _Flashstart      ;  跳到 应用 程序 入口    
+         00000001 0011 
+      82              
+      83              ;end BootLoaderstart section
+      84              
+      85                      
+      86              ;********************************************************************************************************
+      87              ;                                      CODE GENERATION DIRECTIVES
+      88              ;********************************************************************************************************
+      89              
+      90 00000000           .sect "Flash_start"         ;G  0x300000 
+      91 00000000       _Flashstart:
+      92                  ;LB      _BSP_RAM_StartHere ;       ; Flash_start,
+      93              
+      94              
+      95              ;********************************************************************************************************
+      96              ;                                           BSP_RAM_StartHere()
+      97              ;
+      98              ; Description : C28x jumps into RAM Start upon RAM loading.
+      99              ;
+     100              ; Prototypes  : void  BSP_RAM_StartHere(void);
+     101              ;********************************************************************************************************
+     102                 
+     103              ; wd_disable:
+     104              ;    SETC OBJMODE        ;Set OBJMODE for 28x object code
+     105              ;    EALLOW              ;Enable EALLOW protected register access
+     106              ;    MOVZ DP, #7029h>>6  ;Set data page for WDCR register
+     107              ;    MOV @7029h, #0068h  ;Set WDDIS bit in WDCR to disable WD
+     108              ;    EDIS                ;Disable EALLOW protected register access
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:52:01 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/bsp_start.asm                                     PAGE    3
+
+     109              ;    LB _c_int00         ;Branch to start of boot.asm in RTS library
+     110               
+     111              ;    .text
+     112              ;    .asmfunc
+     113              ;_BSP_RAM_StartHere:
+     114                                                                              ; Allow access to protected registers and reg
+     115 00000000 561F          SETC OBJMODE        ;added by wuyj, 设置为 28x 的工作模式, Set OBJMODE for 28x object code
+     116               
+     117 00000001 7622      EALLOW
+     118               
+     119 00000002 3B10      DINT                                                                                                     
+     120                                                                              ; Debugger can access registers and memory in
+     121 00000003 2920      CLRC    DBGM
+     122                                                                              ; Disable Watchdog.
+     123 00000004 8D00      MOVL    XAR0, #WDCR                                                                                 ; Dis
+         00000005 7029 
+     124 00000006 28C0      MOV     *AR0, #WDCR_WDDIS
+         00000007 0068 
+     125 00000008 8D00      MOVL    XAR0, #WDKEY
+         00000009 7025 
+     126 0000000a 28C0      MOV     *AR0, #0x55         ; 清除 WDCNTR , WDKEY 是用来清除 WDCNTR 的 
+         0000000b 0055 
+     127 0000000c 28C0      MOV     *AR0, #0xAA
+         0000000d 00AA 
+     128                                      ; OBJMODE,AMODE,INTM,EALLOW 位在 ST1 中 , 中断发生时自动清除 EALLOW
+     129 0000000e 761A          EDIS                ; added by wuyujie , Disable EALLOW protected register access
+     130                                                                              ; Call c_int00().
+     131 0000000f 7640!     LCR     _c_int00
+         00000010 0000 
+     132              ;    .endasmfunc
+     133              
+     134              ;********************************************************************************************************
+     135              ;                                      OTP Bootloader driver
+     136              ;********************************************************************************************************
+     137                       ;   .text
+     138                      
+     139 00000011       _OTPSelect:
+     140 00000011 0040!         LB _OTPBootLoaderChk      ;  跳到  程序 引导 检测   
+         00000012 0000 
+     141              
+     142              ;********************************************************************************************************
+     143              ;                                      CODE GENERATION DIRECTIVES
+     144              ;********************************************************************************************************
+     145              
+     146                  .end
+
+No Assembly Errors, No Assembly Warnings

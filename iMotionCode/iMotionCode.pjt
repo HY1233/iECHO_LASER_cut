@@ -1,0 +1,127 @@
+; Code Composer Project File, Version 2.0 (do not modify or remove this line)
+
+[Project Settings]
+ProjectDir="F:\iMotionCut5.1\"
+ProjectType=Executable
+CPUFamily=TMS320C28XX
+Tool="Compiler"
+Tool="CustomBuilder"
+Tool="DspBiosBuilder"
+Tool="Linker"
+Config="Debug"
+Config="realease"
+
+[Source Files]
+Source="BaseMotion.c"
+Source="C:\CCStudio_v3.3\C2000\cgtools\lib\rts2800_fpu32.lib"
+Source="C:\tidcs\c28\C28x_FPU_fastRTS\V100\lib\rts2800_fpu32_fast_supplement.lib"
+Source="CanOPen\CanaObjDict.c"
+Source="CanOPen\CanOpen_F.c"
+Source="CanOPen\driver\can_f28335f1.c"
+Source="CanOPen\driver\canpen.c"
+Source="CanOPen\emcy.c"
+Source="CanOPen\lifegrd.c"
+Source="CanOPen\MasterConfig.c"
+Source="CanOPen\nmtMaster.c"
+Source="CanOPen\nmtSlave.c"
+Source="CanOPen\objacces.c"
+Source="CanOPen\ObjDict.c"
+Source="CanOPen\pdo.c"
+Source="CanOPen\sdo.c"
+Source="CanOPen\SlaveConfig.c"
+Source="CanOPen\states.c"
+Source="CanOPen\sync.c"
+Source="CanOPen\timer.c"
+Source="Display_cut.c"
+Source="DSP2833x_common\source\DSP2833x_Adc.c"
+Source="DSP2833x_common\source\DSP2833x_ADC_cal.asm"
+Source="DSP2833x_common\source\DSP2833x_CpuTimers.c"
+Source="DSP2833x_common\source\DSP2833x_DMA.c"
+Source="DSP2833x_common\source\DSP2833x_ECan.c"
+Source="DSP2833x_common\source\DSP2833x_PieCtrl.c"
+Source="DSP2833x_common\source\DSP2833x_Sci.c"
+Source="DSP2833x_common\source\DSP2833x_SysCtrl.c"
+Source="DSP2833x_common\source\DSP2833x_usDelay.asm"
+Source="DSP2833x_common\source\DSP2833x_Xintf.c"
+Source="DSP2833x_headers\source\DSP2833x_GlobalVariableDefs.c"
+Source="EnCodeHPGL.c"
+Source="F2833X-SCI.c"
+Source="KoryComm.c"
+Source="KoryModem.c"
+Source="LoaderProg.asm"
+Source="MBusEncode.c"
+Source="modbus\mb.c"
+Source="modbus\port\portserial.c"
+Source="modbus\rtu\mbrtu.c"
+Source="Motion_cmd_fpga.c"
+Source="Motion_Darc.c"
+Source="Motion_function.c"
+Source="Motion_function_sk.c"
+Source="ParaSet1.c"
+Source="ShowMessage.c"
+Source="src\Main_BIOS.c"
+Source="src\Passwords.asm"
+Source="src\QueueClass.c"
+Source="TMDSDOCK28335\BSP\bsp.c"
+Source="TMDSDOCK28335\BSP\bsp_int.c"
+Source="TMDSDOCK28335\BSP\CCS\bsp_start.asm"
+Source="TMDSDOCK28335\BSP\cpu_bsp.c"
+Source="TMDSDOCK28335\BSP\OS\uCOS-II\bsp_os.c"
+Source="TMDSDOCK28335\OS2\app.c"
+Source="TMDSDOCK28335\Software\uC-CPU\C28x\CCS\cpu_a.asm"
+Source="TMDSDOCK28335\Software\uC-CPU\C28x\CCS\cpu_c.c"
+Source="TMDSDOCK28335\Software\uC-CPU\cpu_core.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Ports\C28x\Generic\CCS\os_cpu_a.asm"
+Source="TMDSDOCK28335\Software\uCOS-II\Ports\C28x\Generic\CCS\os_cpu_c.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Ports\C28x\Generic\CCS\os_cpu_i.asm"
+Source="TMDSDOCK28335\Software\uCOS-II\Ports\C28x\Generic\CCS\os_dbg.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_core.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_flag.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_mbox.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_mem.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_mutex.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_q.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_sem.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_task.c"
+Source="TMDSDOCK28335\Software\uCOS-II\Source\os_time.c"
+Source="uCOS_Display.c"
+Source="Upgrade_prog.c"
+Source="UserMotion.c"
+Source="wyj_Queue.c"
+Source="x25650_eeprom.c"
+Source="XintForspi.c"
+Source="XramCheck.c"
+Source="XramRead.c"
+Source="cmd\DSP2833x_Headers_nonBIOS.cmd"
+Source="cmd\release_F28335_BIOS_flash.cmd"
+
+["Compiler" Settings: "Debug"]
+Options=-g -k -q -ss -pdsw225 -pds303 -al -as -fr"$(Proj_dir)\Debug" -fs"$(Proj_dir)\Debug" -ft"$(Proj_dir)\Debug" -fb"$(Proj_dir)\Debug" -ff"$(Proj_dir)\Debug" -i"$(Proj_dir)" -i"$(Proj_dir)\include" -i"$(Proj_dir)\DSP2833x_Headers\include" -i"$(Proj_dir)\DSP2833x_common\include" -d"_DEBUG" -d"LARGE_MODEL" -d"CUTTER_FLASH" -ml -mt -v28 -mf
+
+["Compiler" Settings: "realease"]
+Options=-g -ss -pdsw225 -fr"$(Proj_dir)\realease" -fs"$(Proj_dir)\realease" -ft"$(Proj_dir)\realease" -fb"$(Proj_dir)\realease" -ff"$(Proj_dir)\realease" -i"$(Proj_dir)\DSP2833x_headers\include" -i"$(Proj_dir)" -i"$(Proj_dir)\include" -i"$(Proj_dir)\DSP2833x_Headers\include" -i"$(Proj_dir)\DSP2833x_common\include" -i"$(Proj_dir)\CanOPen\driver" -i"$(Proj_dir)\TMDSDOCK28335\OS2" -i"$(Proj_dir)\TMDSDOCK28335\BSP" -i"$(Proj_dir)\TMDSDOCK28335\Software\uCOS-II\Ports\C28x\Generic\CCS" -i"$(Proj_dir)\TMDSDOCK28335\Software\uCOS-II\Source" -i"$(Proj_dir)\TMDSDOCK28335\Software\uC-CPU" -i"$(Proj_dir)\TMDSDOCK28335\Software\uC-CPU\C28x\CCS" -i"$(Proj_dir)\TMDSDOCK28335\Software\uC-LIB" -i"$(Proj_dir)\TMDSDOCK28335\BSP\OS\uCOS-II" -i"$(Proj_dir)\modbus\port" -i"$(Proj_dir)\modbus\rtu" -i"$(Proj_dir)\modbus\include" -i"$(Proj_dir)modbus\functions" -d"LARGE_MODEL" -ml -mt -v28 --float_support=fpu32
+
+["Linker" Settings: "Debug"]
+Options=-q -a -c -m"$(Proj_dir)\Debug\SCCutter_flash.map" -o"$(Proj_dir)\Debug\SCCutter_flash.out" -w -x
+
+["Linker" Settings: "realease"]
+Options=-c -m".\realease\iMotionCut5.1.map" -o".\realease\iMotionCut5.1.out" -w -x -i"C:\tidcs\c28\C28x_FPU_fastRTS\V100\lib" -priority
+
+["C:\CCStudio_v3.3\C2000\cgtools\lib\rts2800_fpu32.lib" Settings: "realease"]
+LinkOrder=2
+
+["C:\tidcs\c28\C28x_FPU_fastRTS\V100\lib\rts2800_fpu32_fast_supplement.lib" Settings: "realease"]
+LinkOrder=1
+
+["cmd\DSP2833x_Headers_nonBIOS.cmd" Settings: "Debug"]
+LinkOrder=1
+
+["cmd\DSP2833x_Headers_nonBIOS.cmd" Settings: "realease"]
+LinkOrder=1
+
+["cmd\release_F28335_BIOS_flash.cmd" Settings: "Debug"]
+LinkOrder=1
+
+["cmd\release_F28335_BIOS_flash.cmd" Settings: "realease"]
+LinkOrder=4
+

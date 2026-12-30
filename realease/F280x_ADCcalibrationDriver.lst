@@ -1,0 +1,221 @@
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:35 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/F280x_ADCcalibrationDriver.asm                    PAGE    1
+
+       1              ;;###########################################################################
+       2              ;;
+       3              ;; FILE:   F280x_ADCcalibrationDriver.asm
+       4              ;;
+       5              ;; TITLE:  ADC calibration driver.
+       6              ;;
+       7              ;;###########################################################################
+       8              ;;
+       9              ;;  Ver | dd-mmm-yyyy |  Who  | Description of changes
+      10              ;; =====|=============|=======|==============================================
+      11              ;;  1.0 | 07 Feb 2006 |  MP  | Original Release.
+      12              ;; -----|-------------|-------|----------------------------------------------
+      13              ;;
+      14              ;;###########################################################################
+      15              
+      16              ;;===========================================================================
+      17              ;; CASM: void ADCcalibrationDriverUpdate(ADC_CALIBRATION_DRIVER_VARS *);
+      18              ;;===========================================================================
+      19              ;;
+      20              ;; Algorithm: Calibration formula used is:
+      21              ;;
+      22              ;;                ch(n) = ADCRESULTn*CalGain - CalOffset    
+      23              ;;
+      24              ;;                n = 0 to 15 channels
+      25              ;;
+      26              ;;                CalGain =   (RefHighIdealCount - RefLowIdealCount)
+      27              ;;                          -----------------------------------------
+      28              ;;                          (Avg_RefHighActualCount  - Avg_RefLowActualCount)
+      29              ;;
+      30              ;;                CalOffset = Avg_RefLowActualCount*CalGain - RefLowIdealCount
+      31              ;;
+      32              ;;             A running weighted average is calculated for the reference inputs:
+      33              ;;
+      34              ;;                Avg_RefHighActualCount = (Avg_RefHighActualCount*SAMPLES 
+      35              ;;                                         + RefHighActualCount)/(SAMPLES+1)
+      36              ;;
+      37              ;;                Avg_RefLowActualCount  = (Avg_RefLowActualCount*SAMPLES 
+      38              ;;                                         + RefLowActualCount)/(SAMPLES+1)
+      39              ;;
+      40              ;; On Entry:  XAR4 ->  struct { 
+      41              ;;                     Uint16  RefHighChAddr;       // Channel Address For RefHigh
+      42              ;;                     Uint16  RefLowChAddr;        // Channel Address For RefLow                
+      43              ;;                     Uint16  Ch0Addr;             // Channel 0 Address
+      44              ;;                     Uint16  Avg_RefHighActualCount; // Average Actual RefHigh Count (Q0)              
+      45              ;;                     Uint16  Avg_RefLowActualCount;  // Average Actual RefLow  Count (Q0)      
+      46              ;;                     Uint16  RefHighIdealCount;   // Ideal RefHigh Count (Q0)          
+      47              ;;                     Uint16  RefLowIdealCount;    // Ideal RefLow  Count (Q0)  
+      48              ;;                     Uint16  CalGain;             // Calibration Gain   (Q12)  
+      49              ;;                     Uint16  CalOffset;           // Calibration Offset (Q0)
+      50              ;;                                                  // Store Calibrated ADC Data (Q0):
+      51              ;;                                                  // Simultaneous   Sequential
+      52              ;;                                                  // ============  ============ 
+      53              ;;                     Uint16  ch0;                 //      A0            A0  
+      54              ;;                     Uint16  ch1;                 //      B0            A1
+      55              ;;                     Uint16  ch2;                 //      A1            A2        
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:35 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/F280x_ADCcalibrationDriver.asm                    PAGE    2
+
+      56              ;;                     Uint16  ch3;                 //      B1            A3          
+      57              ;;                     Uint16  ch4;                 //      A2            A4          
+      58              ;;                     Uint16  ch5;                 //      B2            A5          
+      59              ;;                     Uint16  ch6;                 //      A3            A6          
+      60              ;;                     Uint16  ch7;                 //      B3            A7          
+      61              ;;                     Uint16  ch8;                 //      A4            B0          
+      62              ;;                     Uint16  ch9;                 //      B4            B1          
+      63              ;;                     Uint16  ch10;                //      A5            B2          
+      64              ;;                     Uint16  ch11;                //      B5            B3          
+      65              ;;                     Uint16  ch12;                //      A6            B4          
+      66              ;;                     Uint16  ch13;                //      B6            B5          
+      67              ;;                     Uint16  ch14;                //      A7            B6          
+      68              ;;                     Uint16  ch15;                //      B7            B7     
+      69              ;;                     }ADC_CALIBRATION_DRIVER_VARS;   
+      70              ;;
+      71              ;; Regs Used: ACC, P, XT, XAR4, XAR5, XAR6, XAR7
+      72              ;;
+      73              ;; On Exit:   ACC = undefined
+      74              ;;            
+      75              ;;            Input data from ADC registers is LSB aligned (Q0)
+      76              ;;            When it is stored in the structure Q0 is maintained
+      77              ;;
+      78              ;; Benchmark: 109 cycles (includes Parameter Passing, Call, Return)
+      79              ;; void ADCcalibrationDriverUpdate(ADC_CALIBRATION_DRIVER_VARS *);
+      80              ;;---------------------------------------------------------------------------
+      81              
+      82              ;采用  Simultaneous 方式采用
+      83              ; Select Reference Values Averaging Parameters: use in ADC_calculate
+      84              ;
+      85        0006  AVG_SHIFT   .set     6         ; SHIFT   = 1, 2, 3, 4, 5, 6
+      86        003F  AVG_SAMPLES .set     63        ; SAMPLES = 2^SHIFT - 1
+      87              
+      88              
+      89                      .global  _ADCcalibrationDriverUpdate
+      90 00000000               .text
+      91              ;; This function is called for all ADC interrupts:
+      92              ;;
+      93 00000000       _ADCcalibrationDriverUpdate:
+      94 00000000 8384          MOVL    XAR5,*XAR4++             ; XAR5 -> RefHigh Channel Addr 
+      95 00000001 C484          MOVL    XAR6,*XAR4++             ; XAR4 -> RefLow  Channel Addr
+      96 00000002 C584          MOVL    XAR7,*XAR4++             ; XAR7 -> Channel 0 Addr
+      97                                                       ; XAR4 -> Avg_RefHighActualCount
+      98              
+      99 00000003 28AC          MOV     @T,#AVG_SAMPLES          ; T    = SAMPLES = 63
+         00000004 003F 
+     100 00000005 37CC          MPYU    P,T,*+XAR4[1]            ; P    =  Avg_RefLowActualCount * SAMPLES
+     101 00000006 0EC6          MOVU    ACC,*XAR6                ; ACC  =  RefLowActualCount  (Q0)
+     102 00000007 07AB          ADDL    ACC,@P                   ; ACC  =  Avg_RefLowActualCount*SAMPLES + RefLowActualCount (Q0)
+     103 00000008 5695          LSR64   ACC:P,#AVG_SHIFT         ; ACC  =  (Avg_RefLowActualCount*SAMPLES + RefLowActualCount (Q0))/(
+     104 00000009 96CC          MOV     *+XAR4[1],AL             ; Store New Avg_RefLowActualCount (Q0)
+     105 0000000a 88A9          MOVZ    AR6,@AL                  ; AR6  =  Avg_RefLowActualCount   (Q0) 
+     106               
+     107 0000000b 37C4          MPYU    P,T,*XAR4                ; P    =  Avg_RefHighActualCount * SAMPLES
+     108 0000000c 0EC5          MOVU    ACC,*XAR5                ; ACC  =  RefHighActualCount  (Q0)
+     109 0000000d 07AB          ADDL    ACC,@P                   ; ACC  =  Avg_RefHighActualCount*SAMPLES + RefHighActualCount (Q0)
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:35 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/F280x_ADCcalibrationDriver.asm                    PAGE    3
+
+     110 0000000e 5695          LSR64   ACC:P,#AVG_SHIFT         ; ACC  =  (Avg_RefHighActualCount*SAMPLES + RefHighActualCount (Q0))
+     111 0000000f 9684          MOV     *XAR4++,AL               ; Store New Avg_RefHighActualCount (Q0)
+     112                                                       ; XAR4 -> Avg_RefLowActualCount
+     113 00000010 9E84          SUB     AL,*XAR4++               ; AL   =  Avg_RefHighActualCount - Avg_RefLowActualCount  (Q0)      
+     114 00000011 FF80          LSL     AL,#1                                    ; 扩大 2 倍
+     115 00000012 5DA9          MOVZ    AR5,@AL                  ; AR5  =  Avg_RefHighActualCount - Avg_RefLowActualCount  (Q1)      
+     116                                                       ; XAR4 -> RefHighIdealCount
+     117                              ; ---AH = RefHighIdealCount - RefLowIdealCount---
+     118 00000013 9384                  MOV             AH,*XAR4++               ; AH   =  RefHighIdealCount
+     119 00000014 9FC4                  SUB             AH,*XAR4                 ; AH   =  RefHighIdealCount - RefLowIdealCount
+     120 00000015 9A00                  MOVB    AL,#0                            ; AL   =  0
+     121                                                               ; XAR4 -> RefLowIdealCount
+     122                              ;---- claculate AL = AH/ART --- AL=(RefHighIdealCount - RefLowIdealCount)/ (Avg_RefHighActual
+     123 00000016 F60C          RPT     #12                                      ; Repeat next instruction 13 timeses,Perform 16-bit 
+     124 00000017 1FA5       || SUBCU   ACC,@AR5                                 ; SUBCU instruction alters ACC to be Q1, so Q1-Q1 ; 
+     125 00000018 2DA9          MOV     T,@AL                            ; T    =  CalGain (Q12) ，AL为商， save to T
+     126              
+     127 00000019 36A6          MPYU    ACC,T,@AR6                       ; ACC  =  Avg_RefLowActualCount*CalGain
+     128 0000001a 5600          SUB     ACC,*XAR4++ << 12        ; ACC  =  Avg_RefLowActualCount*CalGain - RefLowIdealCount
+         0000001b 0C84 
+     129 0000001c 562F                  MOVH    @AR5,ACC << 4            ; AR5  =  CalOffset (Q0)
+         0000001d 03A5 
+     130                                                               ; XAR4 -> CalGain               
+     131                                                              ; CalGain = 1.0678, CalOffset = 210
+     132 0000001e 2184          MOV     *XAR4++,T                ; Save CalGain
+     133 0000001f 7D84          MOV     *XAR4++,AR5              ; Save CalOffset
+     134                                                       ; XAR4  -> ch0                                 
+     135              
+     136                      .loop   10                       ; old=16 for ch0 to ch15 do:
+     137                      MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+     138                      SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+     139                      MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+     140                      .endloop            
+1        00000020 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000021 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000022 0CA5 
+1        00000023 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000024 0384 
+1        00000025 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000026 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000027 0CA5 
+1        00000028 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000029 0384 
+1        0000002a 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        0000002b 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000002c 0CA5 
+1        0000002d 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000002e 0384 
+1        0000002f 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000030 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000031 0CA5 
+1        00000032 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000033 0384 
+1        00000034 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000035 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+TMS320C2000 Assembler PC v15.12.1 Fri Sep 05 08:51:35 2025
+
+Tools Copyright (c) 1996-2015 Texas Instruments Incorporated
+F:/iECHO_LASER_cut/F280x_ADCcalibrationDriver.asm                    PAGE    4
+
+         00000036 0CA5 
+1        00000037 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000038 0384 
+1        00000039 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        0000003a 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000003b 0CA5 
+1        0000003c 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000003d 0384 
+1        0000003e 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        0000003f 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000040 0CA5 
+1        00000041 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000042 0384 
+1        00000043 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000044 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000045 0CA5 
+1        00000046 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000047 0384 
+1        00000048 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        00000049 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000004a 0CA5 
+1        0000004b 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000004c 0384 
+1        0000004d 3687          MPYU    ACC,T,*XAR7++            ; AH = ADCRESULTn*CalGain             
+1        0000004e 5600          SUB     ACC, @AR5<<12                    ; AH = ADCRESULTn*CalGain - CalOffset (Q0)
+         0000004f 0CA5 
+1        00000050 562F          MOVH     *XAR4++,ACC<<4          ; ch = ADCRESULTn*CalGain - CalOffset (Q0)
+         00000051 0384 
+     141              
+     142 00000052 0006          LRETR
+     143              
+     144              ;;===========================================================================
+     145              ;; No more.
+     146              ;;===========================================================================
+
+No Assembly Errors, No Assembly Warnings

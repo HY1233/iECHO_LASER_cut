@@ -1,0 +1,22 @@
+Hpgl3DPos中的域：
+S= 半径R 转换成0.01mm
+Z=起始切线角，0.01度
+X=记录末点X
+Y=记录末点Y 
+
+Hpgl3DPos类型变量Cirpos记录圆心和弧类型
+  Cirpos.X=Cirpos.Y=Cirpos.Z=0; Cirpos.S=(F32)SORTLINE;
+
+将解析的数据使用如AddToCurve类的函数，装入下述数据结构：
+
+typedef struct  
+{
+	I32			X;		//末点(单位,脉冲数)
+	I32			Y;   
+	I32			INITANG;	//初始角(单位,脉冲数)        
+	I32			ANGLE;	        //变化角度(单位,脉冲数)	
+	I32			MaxVel;         //末尾速度
+	I16			sort;	        //0:直线；1：圆弧；2：单独弧 3：圆
+	I32			S;	        //半径
+}LINEMOTIONCODE,*PLINEMOTIONCODE;
+		
